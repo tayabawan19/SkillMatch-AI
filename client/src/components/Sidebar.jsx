@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, FileUp, FileText, ListChecks, GraduationCap, History, LogOut } from 'lucide-react';
 import { apiFetch, getUser, logout } from '../api.js';
+import Logo from './Logo.jsx';
 
 const LINKS = [
   { to: '/dashboard', label: 'Dashboard', Icon: LayoutDashboard },
@@ -51,10 +52,7 @@ function Sidebar() {
 
   return (
     <aside className="border-b border-zinc-200 bg-zinc-50 md:fixed md:inset-y-0 md:flex md:w-60 md:flex-col md:border-b-0 md:border-r">
-      <p className="flex items-center gap-2.5 px-5 pb-2 pt-5">
-        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent-600 font-display text-sm font-bold text-white">S</span>
-        <span className="font-display text-lg font-semibold text-zinc-900">SkillMatch AI</span>
-      </p>
+      <p className="mx-3 mt-3 flex justify-center rounded-lg bg-[#0f1512] px-1 py-2.5"><Logo cell={3.8} /></p>
 
       <nav className="flex gap-1 overflow-x-auto px-3 py-3 md:flex-col md:overflow-visible md:py-6">
         {LINKS.map(({ to, label, Icon }) => (
