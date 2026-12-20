@@ -5,6 +5,7 @@ import { apiFetch, downloadReport } from '../api.js';
 import Status from '../components/Status.jsx';
 import ScoreDonut from '../components/ScoreDonut.jsx';
 import SkillCard from '../components/SkillCard.jsx';
+import JobSource from '../components/JobSource.jsx';
 
 // Columns in the order a student should read them: gaps first. dot = the status colour.
 const COLUMNS = [
@@ -83,6 +84,7 @@ function Results() {
         <p className="mt-2 text-zinc-600">
           {analysis.company && <>{analysis.company} · </>}compared with {analysis.resume ? analysis.resume.fileName : 'your resume'}
         </p>
+        <JobSource source={analysis.jobSource} url={analysis.jobSourceUrl} className="mt-2" />
       </header>
 
       {total === 0 ? (

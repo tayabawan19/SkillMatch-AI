@@ -13,7 +13,8 @@ async function seed() {
     await connectDB();
     console.log('Connected to MongoDB');
 
-    const removedJobs = await Job.deleteMany({ isSample: true });
+    // Only the seeded practice jobs are replaced; imported real postings (with a source) are kept.
+    const removedJobs = await Job.deleteMany({ isSample: true, source: { $in: ['', null] } });
     const jobs = await Job.insertMany(sampleJobs.map((job) => ({ ...job, user: null, isSample: true })));
     console.log(`Sample jobs: removed ${removedJobs.deletedCount}, inserted ${jobs.length}`);
 

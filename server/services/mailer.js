@@ -1,6 +1,7 @@
 // Service: emails the analysis summary with the PDF report attached, using nodemailer + SMTP (Module 7).
 const nodemailer = require('nodemailer');
 const { buildReportPdf } = require('./reportPdf');
+const { SOURCE_NAMES } = require('./jobSources');
 
 // Escapes HTML special characters so user text (job title, skill names) cannot inject HTML (XSS, Lab 15).
 function escapeHtml(text) {
@@ -45,6 +46,7 @@ function buildEmailHtml(analysis, user) {
       <h2 style="color:#4338ca;">Your SkillMatch AI report</h2>
       <p>Hi ${escapeHtml(user.name)},</p>
       <p>Here is your result for <strong>${escapeHtml(analysis.jobTitle)}</strong>${analysis.company ? ` at ${escapeHtml(analysis.company)}` : ''}.</p>
+      ${analysis.jobSourceUrl ? `<p>Source: <a href="${escapeHtml(analysis.jobSourceUrl)}">${SOURCE_NAMES[analysis.jobSource]}</a></p>` : ''}
       <p style="font-size: 22px;"><strong>${analysis.score} / 100</strong> - ${escapeHtml(analysis.tier)}</p>
       <h3>Top gaps to work on</h3>
       ${gaps.length ? `<ol>${gapItems}</ol>` : '<p>No gaps found. Well done!</p>'}

@@ -5,6 +5,8 @@ import { apiFetch } from '../api.js';
 import StepIndicator from '../components/StepIndicator.jsx';
 import Status from '../components/Status.jsx';
 import JobList from '../components/JobList.jsx';
+import JobSource from '../components/JobSource.jsx';
+import RealPostings from '../components/RealPostings.jsx';
 
 const MAX_CHARS = 8000;
 const inputClass = 'mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-accent-500 focus:outline-none';
@@ -21,6 +23,7 @@ function TargetJob() {
   const [resumeId, setResumeId] = useState('');
   const [form, setForm] = useState({ title: '', company: '', text: '' });
   const [jobId, setJobId] = useState(null); // set when a sample/saved job is used unchanged
+  const [picked, setPicked] = useState(null); // the chosen job, to show where a real posting came from
   const [analyzing, setAnalyzing] = useState(false);
   const [analyzeError, setAnalyzeError] = useState('');
 
@@ -29,7 +32,7 @@ function TargetJob() {
     async function load() {
       setStatus('loading');
       try {
-        const [r, s, j] = await Promise.all([apiFetch('/resumes'), apiFetch('/jobs/samples'), apiFetch('/jobs')]);
+        const [r, s, j] = await Promise.all([apiFetch('/resumes'), apiFetch('/jobs/samples?type=practice&limit=50'), apiFetch('/jobs')]);
         const confirmed = r.data.filter((resume) => resume.confirmed);
         setResumes(confirmed);
         if (confirmed.length > 0) setResumeId(confirmed[0]._id); // newest confirmed resume
@@ -48,12 +51,14 @@ function TargetJob() {
   function handleChange(event) {
     setForm({ ...form, [event.target.name]: event.target.value });
     setJobId(null);
+    setPicked(null);
   }
 
   // Fills the form with a sample or saved job.
   function pickJob(job) {
     setForm({ title: job.title, company: job.company, text: job.text });
     setJobId(job._id);
+    setPicked(job);
   }
 
   // Deletes one saved job after the user confirms.
@@ -96,7 +101,7 @@ function TargetJob() {
     <>
       <StepIndicator current={2} />
       <h1 className="text-4xl font-semibold tracking-tight text-zinc-900">Target job</h1>
-      <p className="mt-2 max-w-prose text-zinc-600">Paste the job description you want to apply for, or pick a sample posting from the list.</p>
+      <p className="mt-2 max-w-prose text-zinc-600">Paste the job description you want to apply for, or pick a real or sample posting from the lists.</p>
 
       {resumes.length === 0 && (
         <p className="mt-6 border-l-2 border-amber-500 pl-3 text-sm text-zinc-700">
@@ -118,13 +123,14 @@ function TargetJob() {
           </div>
           <div className="mt-5 flex items-baseline justify-between">
             <label htmlFor="text" className="text-sm font-medium text-zinc-900">Job description</label>
-            <button type="button" onClick={() => { setForm({ title: '', company: '', text: '' }); setJobId(null); }} className="text-sm text-zinc-500 hover:text-zinc-900">Clear</button>
+            <button type="button" onClick={() => { setForm({ title: '', company: '', text: '' }); setJobId(null); setPicked(null); }} className="text-sm text-zinc-500 hover:text-zinc-900">Clear</button>
           </div>
           <textarea id="text" name="text" rows="16" value={form.text} onChange={handleChange} maxLength={MAX_CHARS}
             placeholder="Paste the full job description, including the requirements" className={`${inputClass} leading-relaxed`} />
           <p className={`mt-1 text-xs ${form.text.length > MAX_CHARS - 500 ? 'text-amber-600' : 'text-zinc-500'}`}>
             {form.text.length.toLocaleString()} / {MAX_CHARS.toLocaleString()} characters, at least 100
           </p>
+          {picked && <JobSource source={picked.source} url={picked.sourceUrl} className="mt-1" />}
 
           <footer className="mt-8 flex flex-col gap-4 border-t border-zinc-200 pt-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -144,6 +150,7 @@ function TargetJob() {
         </form>
 
         <aside className="space-y-10">
+          <RealPostings selectedId={jobId} onPick={pickJob} />
           <JobList title="Sample postings" note="Practice job descriptions from fictional companies." jobs={samples}
             selectedId={jobId} onPick={pickJob} emptyText="No samples yet. Run npm run seed." />
           <JobList title="Your saved jobs" jobs={savedJobs} selectedId={jobId} onPick={pickJob}

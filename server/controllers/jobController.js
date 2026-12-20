@@ -30,11 +30,25 @@ async function listJobs(req, res) {
   }
 }
 
-// GET /api/jobs/samples: the sample job postings created by the seed script.
+// GET /api/jobs/samples?search=&page=&limit=&type=: sample and imported postings, one page at a time (Lab 12 Task 1).
+// type=practice gives the seeded practice jobs, type=imported the real postings; no type gives both.
 async function listSamples(req, res) {
   try {
-    const jobs = await Job.find({ isSample: true }).sort({ title: 1 });
-    res.json({ success: true, data: jobs });
+    const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+    const limit = Math.min(50, Math.max(1, parseInt(req.query.limit, 10) || 10));
+    const filter = { isSample: true };
+    if (req.query.type === 'practice') filter.source = { $in: ['', null] };
+    if (req.query.type === 'imported') filter.source = { $in: ['adzuna', 'arbeitnow'] };
+
+    if (typeof req.query.search === 'string' && req.query.search.trim()) {
+      // Escape regex special characters so the search text is matched literally.
+      const safe = req.query.search.trim().slice(0, 60).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      filter.$or = [{ title: { $regex: safe, $options: 'i' } }, { company: { $regex: safe, $options: 'i' } }];
+    }
+
+    const total = await Job.countDocuments(filter);
+    const items = await Job.find(filter).sort({ title: 1 }).skip((page - 1) * limit).limit(limit);
+    res.json({ success: true, data: items, meta: { total, page, limit } });
   } catch (err) {
     res.status(500).json({ success: false, error: 'Could not load sample jobs.' });
   }

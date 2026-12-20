@@ -57,12 +57,12 @@ server/
   controllers/               auth, resume, job, analysis, recommendation, report, health
   routes/                    one router per resource (/api/auth, /api/resumes, ...)
   middleware/                logger, requireAuth, validateId, upload (multer), security, notFound, errorHandler
-  services/                  gemini, resumeParser, skills, analysis, scoring, recommendations, reportPdf, mailer
+  services/                  gemini, resumeParser, skills, analysis, scoring, recommendations, reportPdf, mailer, jobSources
   data/                      sample-jobs.json, resources.json, skill-aliases.json
-  scripts/                   ai-test, verify-resources, injection-test
+  scripts/                   ai-test, verify-resources, injection-test, importJobs
 client/                      Vite + React 18 + Tailwind CSS
   src/api.js                 apiFetch() helper (adds JWT, checks response.ok)
-  src/components/            Status, Sidebar, Layout, ProtectedRoute, StepIndicator, ScoreDonut, SkillCard, JobList, ResumeEditor
+  src/components/            Status, Sidebar, Layout, ProtectedRoute, StepIndicator, ScoreDonut, SkillCard, JobList, RealPostings, JobSource, ResumeEditor
   src/pages/                 Login, Register, Dashboard, UploadResume, TargetJob, Results, Recommendations, History, HealthCheck, NotFound
 tests/                       scoring, security, api (node:test)
 docs/SECURITY.md             Lab 15 checklist mapped to OWASP Top 10
@@ -79,6 +79,7 @@ npm install --prefix client     # client packages
 cp .env.example .env            # then fill in the values
 npm run ai:test                 # checks your Gemini key with one call
 npm run seed                    # inserts 8 sample jobs + 135 resources
+npm run import:jobs             # optional: imports real postings (see "Job data sources")
 npm run dev                     # API on :5000, React on http://localhost:5173
 ```
 
@@ -86,6 +87,7 @@ npm run dev                     # API on :5000, React on http://localhost:5173
 |---|---|
 | `npm run dev` | runs server and client together (Vite forwards `/api` to port 5000) |
 | `npm run seed` | inserts sample jobs and the resource catalog (safe to run again) |
+| `npm run import:jobs` | imports real job postings from Adzuna and Arbeitnow into MongoDB (safe to run again) |
 | `npm test` | scoring + security tests; API tests too if `TEST_MONGODB_URI` is set |
 | `npm run verify:resources` | checks every catalog link still loads (`--update` stamps `verifiedAt`) |
 | `npm run ai:test` | one real Gemini call to check the key |
@@ -104,10 +106,24 @@ npm run dev                     # API on :5000, React on http://localhost:5173
 | `SMTP_USER`, `SMTP_PASS` | your Gmail address and a 16-character **App Password** (Google Account → Security → 2-Step Verification → App passwords) |
 | `MAIL_FROM` | e.g. `SkillMatch AI <you@gmail.com>` |
 | `DAILY_ANALYSIS_LIMIT` | analyses per user per day, e.g. `10` |
+| `ADZUNA_APP_ID`, `ADZUNA_APP_KEY` | optional, import script only: free key from https://developer.adzuna.com (without them only Arbeitnow is imported) |
 | `CLIENT_ORIGIN` | your production URL, e.g. `https://skillmatch-ai.vercel.app` (CORS allow-list) |
 | `TEST_MONGODB_URI` | optional, tests only: a **separate** throwaway database |
 
 If SMTP is not set, analyses still work; the email status shows "skipped".
+
+## Job data sources
+
+Besides the 8 fictional practice jobs, the app can show **real job postings**. They are imported once by `npm run import:jobs` (`server/scripts/importJobs.js`) and saved in MongoDB as sample jobs. Users only read them from our database; the app never calls a job API while someone is using it. No website is scraped: both sources are official public APIs.
+
+| Source | How we use it | Terms |
+|---|---|---|
+| [Adzuna API](https://developer.adzuna.com) | keyword search per role, UK (`gb`), up to 30 results each. Needs `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`. Adzuna only returns the start of each description, so these postings give the AI less to work with. | [Terms of service](https://developer.adzuna.com/docs/terms_of_service): every displayed ad must be labelled "Adzuna" with a link to Adzuna's website. Free use covers personal job search and personal or academic research; commercial use needs a licence. |
+| [Arbeitnow API](https://www.arbeitnow.com/blog/job-board-api) | no key; downloads the 3 newest pages (900 jobs) and keeps titles matching each role's keywords. Mostly jobs in Germany and Europe. | The API asks you not to abuse it and to link back to arbeitnow.com; commercial use needs an agreement. |
+
+How the import works: 8 role searches (junior frontend, MERN, React Native, data analyst intern, machine learning intern, Node.js backend, QA automation, DevOps intern), up to 30 postings per role and source. HTML is removed from descriptions, postings with under 300 characters of description are skipped, and a posting already saved (same `source` + `externalId`, enforced by a unique index) is skipped. The script pauses 1.5 s between API calls and stops at once if an API answers 429 (too many requests). `npm run seed` only replaces the practice jobs and keeps imported postings.
+
+Attribution: wherever an imported job is shown (Target job list and form, Results, Dashboard, History, PDF report, email) the app shows "Source: <name>" linked to the job site, plus a link to the original posting (`target="_blank" rel="noopener noreferrer"`). Analyses copy the source and link, so they still show it if the posting is later removed.
 
 ## Deploying to Vercel (one project)
 

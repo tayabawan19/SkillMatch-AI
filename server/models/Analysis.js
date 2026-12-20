@@ -28,6 +28,8 @@ const analysisSchema = new mongoose.Schema({
   job: { type: mongoose.Schema.Types.ObjectId, ref: 'Job', required: true },
   jobTitle: { type: String, default: '' },
   company: { type: String, default: '' },
+  jobSource: { type: String, default: '' }, // 'adzuna' or 'arbeitnow' for imported postings
+  jobSourceUrl: { type: String, default: '' }, // link to the original posting
   score: { type: Number, required: true, min: 0, max: 100 },
   tier: { type: String, required: true },
   potentialScore: { type: Number, default: 0 },

@@ -7,6 +7,7 @@ import ScoreDonut from '../components/ScoreDonut.jsx';
 import { ScoreTrend, GapImpactChart } from '../components/DashboardCharts.jsx';
 import DashboardWelcome from '../components/DashboardWelcome.jsx';
 import NextSteps from '../components/NextSteps.jsx';
+import JobSource from '../components/JobSource.jsx';
 
 // Helper: for one kind of skill ('required' or 'preferred'), how many are matched / partial / missing.
 function countByKind(skills, kind) {
@@ -79,6 +80,7 @@ function Dashboard() {
             Latest analysis: <Link to={`/analyses/${analysis._id}`} className="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900">{analysis.jobTitle}</Link>
             {analysis.company && <> at {analysis.company}</>} · {new Date(analysis.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}
           </p>
+          <JobSource source={analysis.jobSource} url={analysis.jobSourceUrl} className="mt-1" />
         </div>
         <button onClick={() => downloadReport(analysis._id).catch((err) => alert(err.message))}
           className="inline-flex items-center gap-2 self-start rounded-md px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 md:self-auto">

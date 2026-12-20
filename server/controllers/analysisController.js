@@ -46,6 +46,8 @@ async function createAnalysis(req, res) {
       job: job._id,
       jobTitle: job.title,
       company: job.company,
+      jobSource: job.source,
+      jobSourceUrl: job.sourceUrl,
       score,
       tier,
       potentialScore: calculatePotentialScore(skills),
@@ -82,7 +84,7 @@ async function listAnalyses(req, res) {
 
     const total = await Analysis.countDocuments(filter);
     const items = await Analysis.find(filter)
-      .select('jobTitle company score tier skills.status createdAt emailStatus')
+      .select('jobTitle company jobSource jobSourceUrl score tier skills.status createdAt emailStatus')
       .sort(sort)
       .skip((page - 1) * limit)
       .limit(limit);

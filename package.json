@@ -13,6 +13,7 @@
     "start": "node --env-file-if-exists=.env server/index.js",
     "build": "npm install --prefix client && npm run build --prefix client",
     "seed": "node --env-file-if-exists=.env server/seed.js",
+    "import:jobs": "node --env-file-if-exists=.env server/scripts/importJobs.js",
     "test": "node --env-file-if-exists=.env --test tests/",
     "ai:test": "node --env-file-if-exists=.env server/scripts/ai-test.js",
     "verify:resources": "node server/scripts/verify-resources.js",

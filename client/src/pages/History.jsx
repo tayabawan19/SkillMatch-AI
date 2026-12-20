@@ -4,6 +4,7 @@ import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import { Search, Trash2 } from 'lucide-react';
 import { apiFetch } from '../api.js';
 import Status from '../components/Status.jsx';
+import JobSource from '../components/JobSource.jsx';
 
 const LIMIT = 8;
 const smallButton = 'rounded-md border border-zinc-300 px-3 py-1 text-sm text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-40';
@@ -136,7 +137,7 @@ function History() {
                 {items.map((item) => (
                   <tr key={item._id} onClick={() => navigate(`/analyses/${item._id}`)} className="cursor-pointer transition-colors hover:bg-zinc-50">
                     <td className="whitespace-nowrap py-3 text-zinc-500">{new Date(item.createdAt).toLocaleDateString()}</td>
-                    <td className="text-zinc-900">{item.jobTitle}{item.company && <span className="text-zinc-500"> · {item.company}</span>}</td>
+                    <td className="py-3 text-zinc-900">{item.jobTitle}{item.company && <span className="text-zinc-500"> · {item.company}</span>}<JobSource source={item.jobSource} url={item.jobSourceUrl} /></td>
                     <td className="font-medium text-zinc-900">{item.score}</td>
                     <td className="text-zinc-600">{item.tier}</td>
                     <td className="text-zinc-600">{item.skills.filter((s) => s.status !== 'matched').length}</td>

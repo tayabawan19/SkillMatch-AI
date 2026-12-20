@@ -2,6 +2,7 @@
 // We never save the file to disk (Vercel has no permanent disk).
 // pdfkit writes plain text, not HTML, so user text cannot inject markup into the PDF.
 const PDFDocument = require('pdfkit');
+const { SOURCE_NAMES } = require('./jobSources');
 
 const COLORS = { matched: '#15803d', partial: '#b45309', missing: '#b91c1c', indigo: '#4338ca', grey: '#64748b' };
 
@@ -43,6 +44,7 @@ function buildReportPdf(analysis, user) {
     doc.moveDown(0.5).fillColor('black').font('Helvetica').fontSize(11);
     doc.text(`Student: ${user ? user.name : ''}`);
     doc.text(`Job: ${analysis.jobTitle}${analysis.company ? ` at ${analysis.company}` : ''}`);
+    if (analysis.jobSourceUrl) doc.text(`Source: ${SOURCE_NAMES[analysis.jobSource]} (${analysis.jobSourceUrl})`);
     doc.text(`Date: ${new Date(analysis.createdAt).toDateString()}`);
 
     // Score block
