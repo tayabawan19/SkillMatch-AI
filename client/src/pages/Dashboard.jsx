@@ -4,7 +4,7 @@ import { Download } from 'lucide-react';
 import { apiFetch, getUser, downloadReport } from '../api.js';
 import Status from '../components/Status.jsx';
 import ScoreDonut from '../components/ScoreDonut.jsx';
-import { ScoreTrend, GapImpactChart } from '../components/DashboardCharts.jsx';
+import { ScoreTrend, GapImpactChart, SkillPies } from '../components/DashboardCharts.jsx';
 import DashboardWelcome from '../components/DashboardWelcome.jsx';
 import NextSteps from '../components/NextSteps.jsx';
 import JobSource from '../components/JobSource.jsx';
@@ -124,6 +124,10 @@ function Dashboard() {
             </div>
           ))}
         </section>
+      </div>
+
+      <div className="mt-14 grid animate-rise grid-cols-1 gap-12 lg:grid-cols-2" style={delay(260)}>
+        <SkillPies skills={skills} />
       </div>
 
       <div className="mt-14 grid animate-rise grid-cols-1 gap-12 lg:grid-cols-2" style={delay(320)}>

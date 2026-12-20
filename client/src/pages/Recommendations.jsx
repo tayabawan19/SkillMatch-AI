@@ -122,7 +122,7 @@ function Recommendations() {
         <div className="inline-flex rounded-md border border-zinc-200 p-0.5">
           {FILTERS.map((p) => (
             <button key={p} onClick={() => setPriority(p)} aria-pressed={priority === p}
-              className={`rounded px-3 py-1 text-sm transition-colors ${priority === p ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:text-zinc-900'}`}>
+              className={`rounded px-3 py-1 text-sm transition-colors ${priority === p ? 'bg-zinc-900 text-zinc-50' : 'text-zinc-600 hover:text-zinc-900'}`}>
               {p === 'All' ? 'All' : `${p} priority`}
             </button>
           ))}

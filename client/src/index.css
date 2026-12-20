@@ -12,10 +12,15 @@
   --color-accent-600: #2754c5;
   --color-accent-700: #1f43a0;
 
+  /* A raised surface (active sidebar item, focused field): white in light mode, dark grey in dark mode. */
+  --color-surface: #ffffff;
+
   /* Animations (Lab 4 CSS keyframes). Each gives a class: animate-rise, animate-grow, animate-draw. */
   --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;   /* fade in and slide up */
   --animate-grow: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;   /* a bar grows from the left */
   --animate-draw: draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;     /* a line draws itself */
+  --animate-pop: pop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;     /* a pie chart turns and grows in */
+  --animate-fade: fade 0.5s ease-out both;                         /* a pie slice fades in */
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(12px); }
@@ -24,6 +29,14 @@
   @keyframes grow {
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.85) rotate(-25deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
   @keyframes draw {
     from { stroke-dashoffset: 1; }
@@ -35,15 +48,54 @@
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
+/* Light mode page colour. */
+:root {
+  --page-bg: #ffffff;
+}
+
+/* Dark mode (Lab 4 CSS variables). ThemeToggle puts class="dark" on <html>.
+   Every page uses the same Tailwind classes (text-zinc-900, bg-zinc-50, ...); here we only change
+   what those colours are: the grey scale is flipped, and blue / green / amber / red get lighter so
+   they stay readable on a dark background. */
+.dark {
+  color-scheme: dark; /* dark scrollbars, select menus and other built-in controls */
+  --page-bg: #0c0c0e;
+  --color-surface: #1c1c21;
+  --color-zinc-50: #141417;
+  --color-zinc-100: #1d1d21;
+  --color-zinc-200: #2a2a2f;
+  --color-zinc-300: #3a3a41;
+  --color-zinc-400: #6b6b74;
+  --color-zinc-500: #9a9aa3;
+  --color-zinc-600: #b3b3bb;
+  --color-zinc-700: #cfcfd6;
+  --color-zinc-800: #e2e2e7;
+  --color-zinc-900: #f2f2f5;
+  --color-zinc-950: #fafafa;
+  --color-accent-50: #141d36;
+  --color-accent-100: #1b2850;
+  --color-accent-200: #28407a;
+  --color-accent-500: #5b82ee;
+  --color-accent-600: #6d8ff2;
+  --color-accent-700: #93adf6;
+  --color-red-50: #2a1214;
+  --color-red-600: #f05454;
+  --color-green-600: #2fbf63;
+  --color-green-700: #45d07a;
+  --color-amber-500: #f5a524;
+  --color-amber-600: #f7b23b;
+}
+
 /* Page background and default text colour for the whole app. */
 body {
-  background-color: #ffffff;
-  color: #18181b;
+  background-color: var(--page-bg);
+  color: var(--color-zinc-900);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 /* Keyboard focus: one visible accent outline for every link, button and field (accessibility). */
 :focus-visible {
-  outline: 2px solid #2754c5;
+  outline: 2px solid var(--color-accent-600);
   outline-offset: 2px;
   border-radius: 4px;
 }

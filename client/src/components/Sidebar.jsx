@@ -59,7 +59,7 @@ function Sidebar() {
           <NavLink key={to} to={linkTarget({ to })} end
             className={({ isActive }) =>
               `flex items-center gap-3 whitespace-nowrap rounded-md px-2.5 py-2 text-sm transition-colors ${
-                isActive && !(to === '/results' && !latest) ? 'bg-white font-medium text-zinc-900 shadow-sm ring-1 ring-zinc-200' : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'}`}>
+                isActive && !(to === '/results' && !latest) ? 'bg-surface font-medium text-zinc-900 shadow-sm ring-1 ring-zinc-200' : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900'}`}>
             <Icon className="h-4 w-4" aria-hidden="true" />
             {label}
           </NavLink>

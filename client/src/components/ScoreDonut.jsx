@@ -19,14 +19,14 @@ function ScoreDonut({ score, size = 200, label = 'Readiness' }) {
 
   return (
     <svg width={size} height={size} viewBox="0 0 160 160" role="img" aria-label={`Readiness score ${score} out of 100`}>
-      <circle cx="80" cy="80" r={radius} fill="none" stroke="#ececf0" strokeWidth={small ? 14 : 10} />
-      <circle cx="80" cy="80" r={radius} fill="none" stroke="#2754c5" strokeWidth={small ? 14 : 10} strokeLinecap="round"
+      <circle cx="80" cy="80" r={radius} fill="none" strokeWidth={small ? 14 : 10} className="stroke-zinc-100" />
+      <circle cx="80" cy="80" r={radius} fill="none" strokeWidth={small ? 14 : 10} strokeLinecap="round"
         strokeDasharray={`${(shown / 100) * circumference} ${circumference}`} transform="rotate(-90 80 80)"
-        className="transition-[stroke-dasharray] duration-1000 ease-out motion-reduce:transition-none" />
+        className="stroke-accent-600 transition-[stroke-dasharray] duration-1000 ease-out motion-reduce:transition-none" />
       <text x="80" y={small ? 92 : 86} textAnchor="middle" fontSize={small ? 36 : 44} fontWeight="600"
-        fontFamily="Bricolage Grotesque, sans-serif" fill="#18181b">{score}</text>
+        fontFamily="Bricolage Grotesque, sans-serif" className="fill-zinc-900">{score}</text>
       {!small && (
-        <text x="80" y="110" textAnchor="middle" fontSize="11" letterSpacing="1.2" fill="#71717a">{label.toUpperCase()}</text>
+        <text x="80" y="110" textAnchor="middle" fontSize="11" letterSpacing="1.2" className="fill-zinc-500">{label.toUpperCase()}</text>
       )}
     </svg>
   );

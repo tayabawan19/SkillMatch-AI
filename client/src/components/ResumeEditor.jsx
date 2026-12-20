@@ -3,7 +3,7 @@ import { Plus, X } from 'lucide-react';
 
 const heading = 'text-lg font-semibold text-zinc-900';
 // Inputs look like plain text until hovered or clicked, so the preview reads like a document.
-const field = 'w-full rounded px-1.5 py-0.5 -mx-1.5 transition-colors hover:bg-zinc-50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-accent-500';
+const field = 'w-full rounded px-1.5 py-0.5 -mx-1.5 transition-colors hover:bg-zinc-50 focus:bg-surface focus:outline-none focus:ring-1 focus:ring-accent-500';
 
 // Component: lets the student check and edit what the AI read from their resume (Lab 13 props + state).
 // "parsed" is the data, "onChange" is called with the new data after every edit.

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { apiFetch, saveLogin } from '../api.js';
 import Logo from '../components/Logo.jsx';
+import ThemeToggle from '../components/ThemeToggle.jsx';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const inputClass = 'mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-accent-500 focus:outline-none';
@@ -35,7 +36,7 @@ function Login() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6 py-12">
-      <p><Logo cell={4} /></p>
+      <div className="flex items-center justify-between"><Logo cell={4} /><ThemeToggle /></div>
       <h1 className="mt-10 text-3xl font-semibold tracking-tight text-zinc-900">Log in</h1>
       <p className="mt-2 text-zinc-600">See how ready you are for the job you want.</p>
 

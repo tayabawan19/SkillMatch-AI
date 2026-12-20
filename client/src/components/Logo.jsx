@@ -12,8 +12,9 @@ const FONT = {
   A: ['.##.', '#..#', '#..#', '####', '#..#', '#..#', '#..#'],
   ' ': ['.', '.', '.', '.', '.', '.', '.'],
 };
-const INK = '#27272a'; // zinc-800, the app's text colour
-const ACCENT = '#2754c5'; // the app's one accent colour
+// Colours are CSS variables, so the logo changes with light / dark mode (the hex after the comma is a fallback).
+const INK = 'var(--color-zinc-800, #27272a)'; // the app's text colour
+const ACCENT = 'var(--color-accent-600, #2754c5)'; // the app's accent colour
 
 // Component: the "SkillMatch Ai" logo drawn as small square pixels, with the last letter shown
 // white inside an accent-blue block, like a text cursor (Lab 3 SVG + Lab 13 props).
@@ -50,7 +51,7 @@ function Logo({ cell = 3 }) {
   return (
     <svg width={columns * cell} height={9 * cell} viewBox={`0 0 ${columns} 9`} role="img" aria-label="SkillMatch Ai">
       {squares.map((sq) => (
-        <rect key={`${sq.x}-${sq.y}`} x={sq.x + 0.05} y={sq.y + 0.5} width="0.9" height="0.9" rx="0.1" fill={sq.color} />
+        <rect key={`${sq.x}-${sq.y}`} x={sq.x + 0.05} y={sq.y + 0.5} width="0.9" height="0.9" rx="0.1" style={{ fill: sq.color }} />
       ))}
     </svg>
   );

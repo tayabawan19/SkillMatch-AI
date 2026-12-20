@@ -1,3 +1,5 @@
+import PieChart from './PieChart.jsx';
+
 // Chart size inside the SVG's own coordinate system (the SVG then scales to the card width).
 const W = 600;
 const H = 220;
@@ -18,26 +20,26 @@ export function ScoreTrend({ points }) {
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full" role="img" aria-label={`Score over time, latest ${last[last.length - 1].score}`}>
       {[0, 50, 100].map((v) => (
         <g key={v}>
-          <line x1={PAD.left} x2={W - PAD.right} y1={yOf(v)} y2={yOf(v)} stroke="#f4f4f5" />
-          <text x={PAD.left - 8} y={yOf(v) + 4} textAnchor="end" fontSize="11" fill="#a1a1aa">{v}</text>
+          <line x1={PAD.left} x2={W - PAD.right} y1={yOf(v)} y2={yOf(v)} className="stroke-zinc-100" />
+          <text x={PAD.left - 8} y={yOf(v) + 4} textAnchor="end" fontSize="11" className="fill-zinc-400">{v}</text>
         </g>
       ))}
-      {last.length > 1 && <path d={area} fill="#2754c5" fillOpacity="0.07" className="animate-rise" />}
+      {last.length > 1 && <path d={area} fillOpacity="0.07" className="animate-rise fill-accent-600" />}
       {last.length > 1 && (
-        <path d={line} fill="none" stroke="#2754c5" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"
-          pathLength="1" strokeDasharray="1" className="animate-draw" />
+        <path d={line} fill="none" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"
+          pathLength="1" strokeDasharray="1" className="animate-draw stroke-accent-600" />
       )}
       {last.map((p, i) => (
         <g key={i} className="animate-rise" style={{ animationDelay: `${300 + i * 80}ms` }}>
-          <circle cx={xOf(i)} cy={yOf(p.score)} r={i === last.length - 1 ? 5 : 3.5} fill="#fff" stroke="#2754c5" strokeWidth="2">
+          <circle cx={xOf(i)} cy={yOf(p.score)} r={i === last.length - 1 ? 5 : 3.5} strokeWidth="2" className="stroke-accent-600" style={{ fill: 'var(--page-bg)' }}>
             <title>{`${shortDate(p.date)} · ${p.jobTitle}: ${p.score}`}</title>
           </circle>
           {(i === 0 || i === last.length - 1) && (
-            <text x={xOf(i)} y={H - 8} textAnchor={last.length === 1 ? 'middle' : i === 0 ? 'start' : 'end'} fontSize="11" fill="#71717a">{shortDate(p.date)}</text>
+            <text x={xOf(i)} y={H - 8} textAnchor={last.length === 1 ? 'middle' : i === 0 ? 'start' : 'end'} fontSize="11" className="fill-zinc-500">{shortDate(p.date)}</text>
           )}
         </g>
       ))}
-      <text x={xOf(last.length - 1)} y={yOf(last[last.length - 1].score) - 12} textAnchor="middle" fontSize="13" fontWeight="600" fill="#18181b">
+      <text x={xOf(last.length - 1)} y={yOf(last[last.length - 1].score) - 12} textAnchor="middle" fontSize="13" fontWeight="600" className="fill-zinc-900">
         {last[last.length - 1].score}
       </text>
     </svg>
@@ -61,5 +63,29 @@ export function GapImpactChart({ gaps }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+// Component: two pie charts for the latest analysis: skill status, and the gaps by priority (Lab 13 props).
+// Every number is counted from analysis.skills, which comes from the database.
+export function SkillPies({ skills }) {
+  const count = (list, key, value) => list.filter((skill) => skill[key] === value).length;
+  const gaps = skills.filter((skill) => skill.status !== 'matched');
+  const statusSlices = [
+    { label: 'Matched', value: count(skills, 'status', 'matched'), fill: 'fill-green-600', dot: 'bg-green-600' },
+    { label: 'Partially met', value: count(skills, 'status', 'partial'), fill: 'fill-amber-500', dot: 'bg-amber-500' },
+    { label: 'Missing', value: count(skills, 'status', 'missing'), fill: 'fill-red-600', dot: 'bg-red-600' },
+  ];
+  const prioritySlices = [
+    { label: 'High priority', value: count(gaps, 'priority', 'High'), fill: 'fill-accent-700', dot: 'bg-accent-700' },
+    { label: 'Medium priority', value: count(gaps, 'priority', 'Medium'), fill: 'fill-accent-500', dot: 'bg-accent-500' },
+    { label: 'Low priority', value: count(gaps, 'priority', 'Low'), fill: 'fill-accent-200', dot: 'bg-accent-200' },
+  ];
+
+  return (
+    <>
+      <PieChart title="Skill status" note="How many of the job's skills your resume covers." slices={statusSlices} emptyText="No skills in this job." />
+      <PieChart title="Gaps by priority" note="Which of your gaps to work on first." slices={prioritySlices} emptyText="No gaps: every skill is matched." />
+    </>
   );
 }
