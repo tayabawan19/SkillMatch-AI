@@ -49,7 +49,7 @@ async function updateResume(req, res) {
     const resume = await Resume.findOneAndUpdate(
       { _id: req.params.id, user: req.user.id },
       { parsed: cleanParsed(req.body.parsed), confirmed: true },
-      { new: true } // return the updated document
+      { returnDocument: 'after' } // return the document AFTER the update
     );
     if (!resume) return res.status(404).json({ success: false, error: 'Resume not found.' });
     res.json({ success: true, data: resume });
