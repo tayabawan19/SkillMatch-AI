@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Download, ExternalLink } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { apiFetch, getUser, downloadReport } from '../api.js';
 import Status from '../components/Status.jsx';
 import ScoreDonut from '../components/ScoreDonut.jsx';
 import { ScoreTrend, GapImpactChart } from '../components/DashboardCharts.jsx';
+import DashboardWelcome from '../components/DashboardWelcome.jsx';
+import NextSteps from '../components/NextSteps.jsx';
 
 // Helper: for one kind of skill ('required' or 'preferred'), how many are matched / partial / missing.
 function countByKind(skills, kind) {
@@ -54,22 +56,7 @@ function Dashboard() {
 
   if (status !== 'ready') return <Status status={status} error={error} onRetry={() => setAttempt(attempt + 1)} />;
 
-  if (!analysis) {
-    return (
-      <section className="max-w-xl animate-rise">
-        <h1 className="text-4xl font-semibold tracking-tight text-zinc-900">Welcome, {firstName}</h1>
-        <p className="mt-3 text-zinc-600">You have not run an analysis yet. It takes three steps:</p>
-        <ol className="mt-4 list-inside list-decimal space-y-1 text-zinc-700">
-          <li>Upload your resume and check what we read from it.</li>
-          <li>Paste a job description, or pick a sample.</li>
-          <li>See your score, your gaps and a course for each gap.</li>
-        </ol>
-        <Link to="/resume" className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700">
-          Upload your resume <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </Link>
-      </section>
-    );
-  }
+  if (!analysis) return <DashboardWelcome firstName={firstName} />;
 
   const skills = analysis.skills;
   const matched = skills.filter((s) => s.status === 'matched').length;
@@ -144,27 +131,7 @@ function Dashboard() {
           <div className="mt-5">{gaps.length > 0 ? <GapImpactChart gaps={gaps.slice(0, 8)} /> : <p className="text-sm text-zinc-500">No gaps for this job.</p>}</div>
           {gaps.length > 8 && <p className="mt-3 text-sm text-zinc-500">+ {gaps.length - 8} more smaller gaps on the recommendations page.</p>}
         </section>
-        <section>
-          <div className="flex items-baseline justify-between">
-            <h2 className={sectionTitle}>Next steps</h2>
-            {gaps.length > 0 && <Link to={`/analyses/${analysis._id}/recommendations`} className="text-sm font-medium text-accent-600 hover:text-accent-700">All recommendations</Link>}
-          </div>
-          {gaps.length === 0 && <p className="mt-4 text-sm text-zinc-500">No gaps, so there is nothing to study for this job.</p>}
-          <ul className="mt-2 divide-y divide-zinc-100">
-            {gaps.slice(0, 3).map((rec) => (
-              <li key={rec.id} className="group flex items-start justify-between gap-4 py-4">
-                <div className="min-w-0">
-                  <p className="font-medium text-zinc-900">{rec.skillName}</p>
-                  <p className="mt-0.5 text-sm text-zinc-500">{rec.resource ? `${rec.resource.title} · ${rec.resource.provider} · ${rec.resource.hours} h` : 'No catalog course yet'}</p>
-                </div>
-                <a href={rec.resource ? rec.resource.url : rec.searchUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open course for ${rec.skillName}`}
-                  className="shrink-0 rounded-md p-1.5 text-zinc-400 transition-all group-hover:translate-x-0.5 group-hover:text-accent-600 hover:bg-zinc-100">
-                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <NextSteps gaps={gaps} analysisId={analysis._id} />
       </div>
     </>
   );
