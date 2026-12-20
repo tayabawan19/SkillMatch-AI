@@ -60,3 +60,73 @@ body {
 h1, h2, h3 {
   font-family: var(--font-display);
 }
+
+/* Primary button: a dark glass pill inside a thin shell, with a coloured glow at the bottom.
+   Values come from the button spec: 01 shell, 02 pill, 03 effects, 04 label, 05 glow.
+   Use: className="btn-glow" (add "btn-glow-sm" for the small one in the top bar). */
+@layer components {
+.btn-glow {
+  position: relative;
+  isolation: isolate; /* keeps the glow (z-index -1) inside the button, above its background */
+  overflow: hidden; /* the glow stays inside the pill, like in the spec (the shell is a box-shadow, so it still shows) */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px; /* 04: gap between label and icon */
+  padding: 12px 24px; /* 02: pill padding */
+  border-radius: 9999px;
+  color: #fff;
+  font-size: 0.875rem; /* 04: 14px, line height 140% */
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap; /* labels stay on one line */
+  flex-shrink: 0; /* never squeezed by a flex row */
+  background: linear-gradient(180deg, #232327 0%, #121214 100%);
+  backdrop-filter: blur(4px); /* 03: glass */
+  box-shadow:
+    inset 0 0 11px rgba(255, 255, 255, 0.16), /* 03: inner shadow */
+    0 0 0 6px #18181b, /* 01: shell, 6px around the pill */
+    0 0 0 7px rgba(255, 255, 255, 0.06), /* 01: shell stroke */
+    0 2px 82px rgba(0, 0, 0, 0.15); /* 03: drop shadow */
+  margin: 7px; /* room for the shell, so it never touches other elements */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* 02: the 1px pill stroke, a white gradient (10% → 55% → 10%), drawn with a mask so only the edge shows. */
+.btn-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 05: the glow, a blurred green → orange → red → purple ellipse along the bottom edge. */
+.btn-glow::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 22%;
+  right: 22%;
+  bottom: -10px;
+  height: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #08c380, #fd7c0f, #ff2b2b, #9500ff);
+  filter: blur(12px);
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.btn-glow:hover { transform: translateY(-1px); }
+.btn-glow:hover::after { opacity: 1; }
+.btn-glow:active { transform: translateY(0); }
+.btn-glow:focus-visible { outline-offset: 9px; border-radius: 9999px; } /* outside the shell */
+.btn-glow:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.btn-glow-sm { padding: 6px 16px; gap: 6px; box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.16), 0 0 0 4px #18181b, 0 0 0 5px rgba(255, 255, 255, 0.06); margin: 5px; }
+}

@@ -75,7 +75,7 @@ function Recommendations() {
       <section className="max-w-xl">
         <h1 className="text-4xl font-semibold tracking-tight text-zinc-900">Recommendations</h1>
         <p className="mt-3 text-zinc-600">Run your first analysis, and we will suggest a course for every skill gap we find.</p>
-        <Link to="/resume" className="mt-8 inline-block rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700">Upload your resume</Link>
+        <Link to="/resume" className="btn-glow mt-8">Upload your resume</Link>
       </section>
     );
   }

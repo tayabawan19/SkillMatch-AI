@@ -7,7 +7,7 @@ import ResumeEditor from '../components/ResumeEditor.jsx';
 import Status from '../components/Status.jsx';
 
 const MAX_SIZE = 4 * 1024 * 1024; // 4 MB, same limit as the server
-const primary = 'inline-flex items-center gap-2 rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700 disabled:opacity-50';
+const primary = 'btn-glow';
 
 // Page: upload a resume (PDF/.txt) or paste text, then check and confirm what the AI read (Module 1/2).
 function UploadResume() {

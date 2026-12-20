@@ -18,7 +18,7 @@ function TopBar() {
   return (
     <header className="flex items-center justify-between gap-4 border-b border-zinc-200 px-4 py-3 md:px-10">
       <p className="text-sm text-zinc-500">{pageName(location.pathname)}</p>
-      <Link to="/job" className="inline-flex items-center gap-1.5 rounded-md bg-accent-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-700">
+      <Link to="/job" className="btn-glow btn-glow-sm">
         <Plus className="h-4 w-4" aria-hidden="true" /> New analysis
       </Link>
     </header>

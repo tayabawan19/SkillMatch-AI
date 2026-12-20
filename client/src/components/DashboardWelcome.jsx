@@ -12,7 +12,7 @@ function DashboardWelcome({ firstName }) {
         <li>Paste a job description, or pick a sample.</li>
         <li>See your score, your gaps and a course for each gap.</li>
       </ol>
-      <Link to="/resume" className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700">
+      <Link to="/resume" className="btn-glow mt-8">
         Upload your resume <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
     </section>

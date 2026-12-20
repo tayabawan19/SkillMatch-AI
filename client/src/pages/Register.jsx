@@ -72,7 +72,7 @@ function Register() {
         ))}
         {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
         <button type="submit" disabled={busy}
-          className="w-full rounded-md bg-accent-600 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700 disabled:opacity-50">
+          className="btn-glow mx-0 w-full">
           {busy ? 'Creating account...' : 'Create account'}
         </button>
       </form>
