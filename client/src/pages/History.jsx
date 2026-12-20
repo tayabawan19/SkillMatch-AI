@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { Search, Trash2 } from 'lucide-react';
 import { apiFetch } from '../api.js';
 import Status from '../components/Status.jsx';
 import JobSource from '../components/JobSource.jsx';
+import HistoryChart from '../components/HistoryChart.jsx';
 
 const LIMIT = 8;
 const smallButton = 'rounded-md border border-zinc-300 px-3 py-1 text-sm text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-40';
@@ -64,11 +64,6 @@ function History() {
   if (status !== 'ready') return <Status status={status} error={error} onRetry={() => { setStatus('loading'); setReload(reload + 1); }} />;
 
   const pages = Math.max(1, Math.ceil(meta.total / meta.limit));
-  const chartData = stats.overTime.map((point) => ({
-    date: new Date(point.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
-    score: point.score,
-    job: point.jobTitle,
-  }));
   const numbers = [
     { label: 'Analyses', value: stats.totalScans },
     { label: 'Best score', value: stats.bestScore },
@@ -86,25 +81,7 @@ function History() {
         ))}
       </dl>
 
-      <section className="mt-12">
-        <h2 className="text-lg font-semibold text-zinc-900">Score over time</h2>
-        {chartData.length < 2 ? (
-          <p className="mt-2 text-sm text-zinc-500">Run at least two analyses to see how your score changes.</p>
-        ) : (
-          <div className="mt-6 h-64">
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={chartData} margin={{ top: 10, right: 16, left: -16, bottom: 0 }}>
-                <CartesianGrid stroke="#f4f4f5" vertical={false} />
-                <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#71717a' }} tickLine={false} axisLine={{ stroke: '#e4e4e7' }} />
-                <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fontSize: 12, fill: '#71717a' }} tickLine={false} axisLine={false} />
-                <Tooltip formatter={(value) => [`${value} / 100`, 'Score']}
-                  labelFormatter={(label, payload) => (payload && payload[0] ? `${label} · ${payload[0].payload.job}` : label)} />
-                <Line type="monotone" dataKey="score" stroke="#2754c5" strokeWidth={2} dot={{ r: 3, fill: '#2754c5' }} activeDot={{ r: 5 }} />
-              </LineChart>
-            </ResponsiveContainer>
-          </div>
-        )}
-      </section>
+      <HistoryChart points={stats.overTime} />
 
       <section className="mt-12">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">

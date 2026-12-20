@@ -4,16 +4,9 @@ import { ArrowLeft, ArrowRight, Download, Mail } from 'lucide-react';
 import { apiFetch, downloadReport } from '../api.js';
 import Status from '../components/Status.jsx';
 import ScoreDonut from '../components/ScoreDonut.jsx';
-import SkillCard from '../components/SkillCard.jsx';
+import SkillColumns, { COLUMNS, skillsWithStatus } from '../components/SkillColumns.jsx';
 import JobSource from '../components/JobSource.jsx';
 
-// Columns in the order a student should read them: gaps first. dot = the status colour.
-const COLUMNS = [
-  { status: 'missing', title: 'Missing', note: 'Not found in your resume', dot: 'bg-red-600', empty: 'Nothing missing.' },
-  { status: 'partial', title: 'Partially met', note: 'Found, but not at the level asked', dot: 'bg-amber-500', empty: 'No partial matches.' },
-  { status: 'matched', title: 'Matched', note: 'Clear evidence in your resume', dot: 'bg-green-600', empty: 'No matches yet.' },
-];
-const PRIORITY_ORDER = { High: 0, Medium: 1, Low: 2 };
 const EMAIL_TEXT = { sent: 'A copy was emailed to you.', failed: 'The email could not be sent.', skipped: 'Email is not set up on this server.', pending: '' };
 
 // Page: Match Results for one analysis, loaded with useParams + useEffect (Lab 14).
@@ -66,9 +59,7 @@ function Results() {
   if (status !== 'ready') return <Status status={status} error={error} onRetry={() => setAttempt(attempt + 1)} loadingText="Loading your results..." />;
 
   const total = analysis.skills.length;
-  // Skills with one status, gaps sorted High → Low priority.
-  const listOf = (s) => analysis.skills.filter((skill) => skill.status === s)
-    .sort((a, b) => (PRIORITY_ORDER[a.priority] ?? 3) - (PRIORITY_ORDER[b.priority] ?? 3));
+  const listOf = (s) => skillsWithStatus(analysis.skills, s);
   const share = (s) => (total ? (listOf(s).length / total) * 100 : 0);
   const date = new Date(analysis.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -129,21 +120,7 @@ function Results() {
             </div>
           </section>
 
-          <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-3">
-            {COLUMNS.map((col) => (
-              <section key={col.status} aria-labelledby={`col-${col.status}`}>
-                <h2 id={`col-${col.status}`} className="flex items-center gap-2 text-lg font-semibold text-zinc-900">
-                  <span className={`h-2 w-2 rounded-full ${col.dot}`}></span>{col.title}
-                  <span className="font-sans text-sm font-normal text-zinc-500">{listOf(col.status).length}</span>
-                </h2>
-                <p className="mt-1 text-sm text-zinc-500">{col.note}</p>
-                <ul className="mt-2 divide-y divide-zinc-100">
-                  {listOf(col.status).map((skill) => <SkillCard key={skill.name} skill={skill} />)}
-                </ul>
-                {listOf(col.status).length === 0 && <p className="py-4 text-sm text-zinc-400">{col.empty}</p>}
-              </section>
-            ))}
-          </div>
+          <SkillColumns skills={analysis.skills} />
 
           <p className="mt-14 max-w-prose border-t border-zinc-200 pt-6 text-xs leading-relaxed text-zinc-500">
             How the score works: required skills count twice, preferred skills once; matched = 1, partial = 0.5, missing = 0.

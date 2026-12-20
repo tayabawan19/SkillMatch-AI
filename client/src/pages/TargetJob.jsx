@@ -5,11 +5,8 @@ import { apiFetch } from '../api.js';
 import StepIndicator from '../components/StepIndicator.jsx';
 import Status from '../components/Status.jsx';
 import JobList from '../components/JobList.jsx';
-import JobSource from '../components/JobSource.jsx';
+import JobFields, { MAX_CHARS, inputClass } from '../components/JobFields.jsx';
 import RealPostings from '../components/RealPostings.jsx';
-
-const MAX_CHARS = 8000;
-const inputClass = 'mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm text-zinc-900 focus:border-accent-500 focus:outline-none';
 
 // Page: choose or paste a job description, then start the analysis (Module 3, Lab 5 grid + Lab 13 forms).
 function TargetJob() {
@@ -59,6 +56,13 @@ function TargetJob() {
     setForm({ title: job.title, company: job.company, text: job.text });
     setJobId(job._id);
     setPicked(job);
+  }
+
+  // Empties the form and forgets the chosen job.
+  function clearForm() {
+    setForm({ title: '', company: '', text: '' });
+    setJobId(null);
+    setPicked(null);
   }
 
   // Deletes one saved job after the user confirms.
@@ -111,26 +115,7 @@ function TargetJob() {
 
       <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-[1.6fr_1fr]">
         <form onSubmit={handleAnalyze}>
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div>
-              <label htmlFor="title" className="text-sm font-medium text-zinc-900">Job title</label>
-              <input id="title" name="title" value={form.title} onChange={handleChange} maxLength="120" required className={inputClass} />
-            </div>
-            <div>
-              <label htmlFor="company" className="text-sm font-medium text-zinc-900">Company <span className="font-normal text-zinc-500">(optional)</span></label>
-              <input id="company" name="company" value={form.company} onChange={handleChange} maxLength="120" className={inputClass} />
-            </div>
-          </div>
-          <div className="mt-5 flex items-baseline justify-between">
-            <label htmlFor="text" className="text-sm font-medium text-zinc-900">Job description</label>
-            <button type="button" onClick={() => { setForm({ title: '', company: '', text: '' }); setJobId(null); setPicked(null); }} className="text-sm text-zinc-500 hover:text-zinc-900">Clear</button>
-          </div>
-          <textarea id="text" name="text" rows="16" value={form.text} onChange={handleChange} maxLength={MAX_CHARS}
-            placeholder="Paste the full job description, including the requirements" className={`${inputClass} leading-relaxed`} />
-          <p className={`mt-1 text-xs ${form.text.length > MAX_CHARS - 500 ? 'text-amber-600' : 'text-zinc-500'}`}>
-            {form.text.length.toLocaleString()} / {MAX_CHARS.toLocaleString()} characters, at least 100
-          </p>
-          {picked && <JobSource source={picked.source} url={picked.sourceUrl} className="mt-1" />}
+          <JobFields form={form} picked={picked} onChange={handleChange} onClear={clearForm} />
 
           <footer className="mt-8 flex flex-col gap-4 border-t border-zinc-200 pt-6 sm:flex-row sm:items-end sm:justify-between">
             <div>
