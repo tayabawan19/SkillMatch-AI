@@ -1,7 +1,6 @@
 // Service: builds the A4 PDF report in memory with pdfkit and returns it as a Buffer (Module 7).
 // We never save the file to disk (Vercel has no permanent disk).
 // pdfkit writes plain text, not HTML, so user text cannot inject markup into the PDF.
-const PDFDocument = require('pdfkit');
 const { SOURCE_NAMES } = require('./jobSources');
 
 const COLORS = { matched: '#15803d', partial: '#b45309', missing: '#b91c1c', indigo: '#4338ca', grey: '#64748b' };
@@ -31,7 +30,9 @@ function skillTable(doc, skills, status, title) {
 }
 
 // Builds the whole report. analysis.recommendations.resource must be populated.
-function buildReportPdf(analysis, user) {
+// pdfkit is loaded with import() because it uses ES modules inside (Vercel cannot require() them).
+async function buildReportPdf(analysis, user) {
+  const { default: PDFDocument } = await import('pdfkit');
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({ size: 'A4', margin: 50 });
     const chunks = [];
