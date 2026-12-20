@@ -33,8 +33,11 @@ function Login() {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <section className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
-        <h1 className="text-2xl font-bold text-indigo-700">SkillMatch AI</h1>
+      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="flex items-center gap-3">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-lg font-bold text-white">S</span>
+          <div><h1 className="text-xl font-semibold leading-tight">SkillMatch AI</h1><p className="text-xs tracking-wide text-slate-500">AI Career Readiness</p></div>
+        </div>
         <p className="mt-1 text-slate-500">Log in to check your job readiness.</p>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>

@@ -1,20 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { apiFetch, getUser } from '../api.js';
+import { apiFetch, getUser, downloadReport } from '../api.js';
 import Status from '../components/Status.jsx';
 import ScoreDonut from '../components/ScoreDonut.jsx';
+import Icon from '../components/Icon.jsx';
+import { CompetencyCard, ActionPlanCard } from '../components/DashboardCards.jsx';
 
-// Helper: share (0-100) of skills of one kind that are matched (partial counts as half), for the progress bars.
-function kindProgress(skills, kind) {
-  const list = skills.filter((s) => s.kind === kind);
-  if (list.length === 0) return null;
-  const points = list.reduce((sum, s) => sum + (s.status === 'matched' ? 1 : s.status === 'partial' ? 0.5 : 0), 0);
-  return { percent: Math.round((points / list.length) * 100), matched: list.filter((s) => s.status === 'matched').length, total: list.length };
-}
+const card = 'rounded-2xl border border-slate-200 bg-white p-5 shadow-sm';
+const label = 'text-xs font-semibold uppercase tracking-wider text-slate-500';
 
-// Page: Dashboard: summary of the latest analysis, or a friendly empty state (Lab 14 status pattern).
+// Page: Dashboard: the latest analysis as score cards, competency breakdown and action plan (Lab 14 status pattern).
 function Dashboard() {
   const user = getUser();
+  const firstName = user ? user.name.split(' ')[0] : '';
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
   const [analysis, setAnalysis] = useState(null);
@@ -29,7 +27,7 @@ function Dashboard() {
           const id = latest.data[0]._id;
           const [full, recommendations] = await Promise.all([apiFetch(`/analyses/${id}`), apiFetch(`/analyses/${id}/recommendations`)]);
           setAnalysis(full.data);
-          setRecs(recommendations.data.recommendations.slice(0, 2));
+          setRecs(recommendations.data.recommendations);
         }
         setStatus('ready');
       } catch (err) {
@@ -42,82 +40,123 @@ function Dashboard() {
 
   if (status !== 'ready') return <Status status={status} error={error} />;
 
-  const greeting = <h1 className="mb-6 text-2xl font-bold">Welcome{user ? `, ${user.name.split(' ')[0]}` : ''}</h1>;
-
   if (!analysis) {
     return (
-      <>
-        {greeting}
-        <section className="rounded-xl bg-white p-10 text-center shadow-sm">
-          <h2 className="text-xl font-semibold">Let's check your job readiness</h2>
-          <p className="mx-auto mt-2 max-w-md text-slate-500">
-            Upload your resume, pick a job description, and see which skills you already have and which ones to learn next.
-          </p>
-          <Link to="/resume" className="mt-6 inline-block rounded-lg bg-indigo-600 px-6 py-2.5 font-semibold text-white hover:bg-indigo-700">
-            Upload Resume
-          </Link>
-        </section>
-      </>
+      <section className={`${card} p-10 text-center`}>
+        <h1 className="text-3xl font-bold">Welcome, {firstName}!</h1>
+        <p className="mx-auto mt-3 max-w-md text-slate-500">
+          Upload your resume, pick a job description, and see which skills you already have and which ones to learn next.
+        </p>
+        <Link to="/resume" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-2.5 font-medium text-white hover:bg-indigo-700">
+          <Icon name="upload" /> Upload Resume
+        </Link>
+      </section>
     );
   }
 
-  const order = { High: 0, Medium: 1, Low: 2 };
-  const gaps = analysis.skills.filter((s) => s.status !== 'matched').sort((a, b) => order[a.priority] - order[b.priority]);
-  const matched = analysis.skills.filter((s) => s.status === 'matched').length;
-  const bars = [
-    { label: 'Required skills', data: kindProgress(analysis.skills, 'required') },
-    { label: 'Preferred skills', data: kindProgress(analysis.skills, 'preferred') },
-  ];
+  const skills = analysis.skills;
+  const matched = skills.filter((s) => s.status === 'matched').length;
+  const partial = skills.filter((s) => s.status === 'partial').length;
+  const topGap = recs[0];
+  const totalHours = recs.reduce((sum, rec) => sum + (rec.resource ? rec.resource.hours : 0), 0);
+  const courses = recs.filter((rec) => rec.resource).length;
 
   return (
     <>
-      {greeting}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <section className="flex flex-col items-center rounded-xl bg-white p-6 shadow-sm">
-          <h2 className="self-start font-semibold">Latest score</h2>
-          <ScoreDonut score={analysis.score} />
-          <p className="mt-2 text-lg font-semibold text-indigo-700">{analysis.tier}</p>
-          <Link to={`/analyses/${analysis._id}`} className="mt-1 text-center text-sm text-slate-500 hover:underline">{analysis.jobTitle}</Link>
-        </section>
-
-        <section className="rounded-xl bg-white p-6 shadow-sm">
-          <h2 className="font-semibold">At a glance</h2>
-          <dl className="mt-4 space-y-3 text-sm">
-            <div className="flex justify-between"><dt className="text-slate-500">Skills matched</dt><dd className="font-semibold">{matched} of {analysis.skills.length}</dd></div>
-            <div className="flex justify-between"><dt className="text-slate-500">Gaps to close</dt><dd className="font-semibold">{gaps.length}</dd></div>
-            <div className="flex justify-between"><dt className="text-slate-500">Top gap</dt><dd className="font-semibold">{gaps[0] ? `${gaps[0].name} (${gaps[0].priority})` : 'None'}</dd></div>
-          </dl>
-          <div className="mt-6 space-y-4">
-            {bars.filter((bar) => bar.data).map((bar) => (
-              <div key={bar.label}>
-                <div className="flex justify-between text-sm"><span>{bar.label}</span><span className="text-slate-500">{bar.data.matched}/{bar.data.total} matched</span></div>
-                <div className="mt-1 h-2 rounded-full bg-slate-100">
-                  <div className="h-2 rounded-full bg-indigo-600" style={{ width: `${bar.data.percent}%` }}></div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="rounded-xl bg-white p-6 shadow-sm md:col-span-2 lg:col-span-1">
-          <h2 className="font-semibold">Next steps</h2>
-          {recs.length === 0 && <p className="mt-3 text-sm text-slate-500">No gaps, so nothing to recommend. Great work!</p>}
-          <ul className="mt-3 space-y-3">
-            {recs.map((rec) => (
-              <li key={rec.id} className="rounded-lg bg-slate-50 p-3 text-sm">
-                <p className="font-semibold">{rec.skillName} <span className="font-normal text-slate-500">· {rec.priority} · +{rec.impact} pts</span></p>
-                <p className="text-slate-600">{rec.resource ? `${rec.resource.title} (${rec.resource.provider})` : 'Search for tutorials'}</p>
-              </li>
-            ))}
-          </ul>
-          <Link to={`/analyses/${analysis._id}/recommendations`} className="mt-4 inline-block text-sm font-semibold text-indigo-600 hover:underline">
-            All recommendations →
+      <header className="mb-8 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-700">
+            Diagnostic pulse <span className="font-normal normal-case tracking-normal text-slate-500">· Last updated {new Date(analysis.createdAt).toLocaleString()}</span>
+          </p>
+          <h1 className="mt-2 text-4xl font-bold tracking-tight">Welcome back, {firstName}!</h1>
+          <p className="mt-2 text-slate-600">
+            Here is your Career-Readiness Diagnostic for <strong>{analysis.jobTitle}</strong>
+            {analysis.company && <> at <span className="text-indigo-700">{analysis.company}</span></>}.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <button onClick={() => downloadReport(analysis._id).catch((err) => alert(err.message))}
+            className="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm hover:bg-slate-50">
+            <Icon name="download" className="h-4 w-4" /> Export
+          </button>
+          <Link to="/job" className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+            <Icon name="refresh" className="h-4 w-4" /> Re-analyze
           </Link>
+        </div>
+      </header>
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-4">
+        <div className="space-y-5">
+          <section className={card}>
+            <div className="flex items-start justify-between"><h2 className={label}>Skills matched</h2>
+              <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">{skills.length ? Math.round((matched / skills.length) * 100) : 0}% coverage</span></div>
+            <p className="mt-3 text-3xl font-bold">{matched} <span className="text-lg font-normal">/ {skills.length} target</span></p>
+            <p className="mt-1 text-sm text-slate-600">{matched} full matches, {partial} partial competencies.</p>
+            <div className="mt-3 flex h-2 overflow-hidden rounded-full bg-slate-200">
+              <div className="bg-emerald-700" style={{ width: `${(matched / skills.length) * 100}%` }}></div>
+              <div className="bg-amber-400" style={{ width: `${(partial / skills.length) * 100}%` }}></div>
+            </div>
+          </section>
+          <section className={card}>
+            <h2 className={label}>Role fit tier</h2>
+            <p className="mt-3 flex items-center gap-2 text-2xl font-semibold text-emerald-800"><Icon name="badge" className="h-6 w-6" />{analysis.tier}</p>
+            <p className="mt-2 text-sm text-slate-600">Score {analysis.score} / 100, computed from {skills.length} job skills.</p>
+          </section>
+        </div>
+
+        <section className={`${card} flex flex-col items-center justify-center text-center lg:col-span-2`}>
+          <h2 className={`${label} tracking-[0.2em]`}>Aggregate career readiness index</h2>
+          <div className="my-4"><ScoreDonut score={analysis.score} /></div>
+          <p className="max-w-sm text-sm text-slate-600">
+            Closing every gap below would raise your score to <strong>{analysis.potentialScore || 100}%</strong>.
+          </p>
         </section>
+
+        <div className="space-y-5">
+          <section className={card}>
+            <div className="flex items-start justify-between"><h2 className={label}>Top skill gap</h2>
+              {topGap && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">+{topGap.impact} boost</span>}</div>
+            <p className="mt-3 text-xl font-semibold">{topGap ? topGap.skillName : 'No gaps'}</p>
+            <p className="mt-1 line-clamp-3 text-sm text-slate-600">{topGap ? topGap.explanation : 'You meet every skill in this job.'}</p>
+            {topGap && (
+              <Link to={`/analyses/${analysis._id}/recommendations`} className="mt-3 flex items-center justify-center gap-1 rounded-lg bg-slate-100 py-2 text-sm font-medium text-indigo-700 hover:bg-slate-200">
+                Bridge Gap <Icon name="arrow" className="h-4 w-4" />
+              </Link>
+            )}
+          </section>
+          <section className={card}>
+            <h2 className={label}>Est. prep time</h2>
+            <p className="mt-3 text-3xl font-bold">{totalHours} <span className="text-lg font-normal">hours</span></p>
+            <p className="mt-2 flex items-center gap-1 text-sm text-slate-600"><Icon name="clock" className="h-4 w-4" /> {courses} courses curated for your gaps</p>
+          </section>
+        </div>
       </div>
-      <p className="mt-6">
-        <Link to="/job" className="rounded-lg bg-indigo-600 px-5 py-2.5 font-semibold text-white hover:bg-indigo-700">Run a new analysis</Link>
-      </p>
+
+      <section className={`${card} mt-6 p-6`}>
+        <h2 className="text-2xl font-medium">Competency Differential Breakdown</h2>
+        <p className="text-sm text-slate-500">How much of each group of job skills your resume already shows.</p>
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <CompetencyCard title="Required Skills" skills={skills.filter((s) => s.kind === 'required')} color="green" />
+          <CompetencyCard title="Preferred Skills" skills={skills.filter((s) => s.kind === 'preferred')} color="amber" />
+          <CompetencyCard title="All Job Skills" skills={skills} color="indigo" />
+        </div>
+      </section>
+
+      <section className={`${card} mt-6 p-6`}>
+        <header className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="flex items-center gap-2 text-xl font-medium"><Icon name="sparkles" /> Targeted Action Plan (Recommended Next Steps)</h2>
+          <span className="text-xs text-slate-500">{recs.length} courses for your gaps</span>
+        </header>
+        {recs.length === 0 && <p className="mt-4 text-sm text-slate-500">No gaps, so nothing to recommend. Great work!</p>}
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
+          {recs.slice(0, 2).map((rec) => <ActionPlanCard key={rec.id} rec={rec} />)}
+        </div>
+        {recs.length > 2 && (
+          <Link to={`/analyses/${analysis._id}/recommendations`} className="mt-4 inline-block text-sm font-medium text-indigo-700 hover:underline">
+            View all {recs.length} recommended courses →
+          </Link>
+        )}
+      </section>
     </>
   );
 }

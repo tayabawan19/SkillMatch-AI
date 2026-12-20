@@ -56,7 +56,7 @@ function Register() {
 
   return (
     <main className="flex min-h-screen items-center justify-center p-4">
-      <section className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
+      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         <h1 className="text-2xl font-bold text-indigo-700">Create your account</h1>
         <p className="mt-1 text-slate-500">Find out how ready you are for your target job.</p>
 

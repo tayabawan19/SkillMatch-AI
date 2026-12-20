@@ -75,20 +75,20 @@ function History() {
   return (
     <>
       <header className="mb-6">
-        <h1 className="text-2xl font-bold">Report history</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Report History</h1>
         <p className="text-slate-500">All your past analyses. Click a row to open it.</p>
       </header>
 
       <section className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
         {tiles.map((tile) => (
-          <div key={tile.label} className="rounded-xl bg-white p-5 shadow-sm">
-            <p className="text-sm text-slate-500">{tile.label}</p>
-            <p className="text-3xl font-bold">{tile.value}</p>
+          <div key={tile.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{tile.label}</p>
+            <p className="mt-1 text-3xl font-bold">{tile.value}</p>
           </div>
         ))}
       </section>
 
-      <section className="mb-6 rounded-xl bg-white p-5 shadow-sm">
+      <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <h2 className="mb-3 font-semibold">Score over time</h2>
         {chartData.length < 2 ? (
           <p className="text-sm text-slate-500">Run at least two analyses to see your progress chart.</p>
@@ -101,19 +101,19 @@ function History() {
                 <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fontSize: 12, fill: '#64748b' }} tickLine={false} axisLine={false} />
                 <Tooltip formatter={(value) => [`${value} / 100`, 'Score']}
                   labelFormatter={(label, payload) => (payload && payload[0] ? `${label} · ${payload[0].payload.job}` : label)} />
-                <Line type="monotone" dataKey="score" stroke="#4f46e5" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 6 }} />
+                <Line type="monotone" dataKey="score" stroke="#42448f" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 6 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
         )}
       </section>
 
-      <section className="rounded-xl bg-white p-5 shadow-sm">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <form onSubmit={handleSearch} className="flex gap-2">
             <input value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder="Search job or company"
               aria-label="Search" className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm" />
-            <button className="rounded-lg bg-slate-800 px-3 py-1.5 text-sm text-white">Search</button>
+            <button className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm text-white">Search</button>
           </form>
           <label className="text-sm">
             Sort by{' '}

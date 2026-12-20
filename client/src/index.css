@@ -1,2 +1,24 @@
 /* Tailwind CSS v4: this one line loads all the utility classes (Lab 5). */
 @import "tailwindcss";
+
+/* Theme: replaces Tailwind's indigo with the muted indigo from our mockups,
+   so every "indigo-*" class in the app uses the project colours (Lab 4 CSS variables). */
+@theme {
+  --color-indigo-50: #eff0fa;
+  --color-indigo-100: #e1e3f6;
+  --color-indigo-200: #c6c9ee;
+  --color-indigo-300: #a3a7e0;
+  --color-indigo-400: #7c80cc;
+  --color-indigo-500: #5e62b8;
+  --color-indigo-600: #4d50a6;
+  --color-indigo-700: #42448f;
+  --color-indigo-800: #363875;
+  --color-indigo-900: #2b2c5c;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+/* Page background and default text colour for the whole app. */
+body {
+  background-color: #f6f7fb;
+  color: #1e2233;
+}

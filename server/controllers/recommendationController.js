@@ -32,7 +32,7 @@ async function getRecommendations(req, res) {
 
     res.json({
       success: true,
-      data: { analysisId: analysis._id, jobTitle: analysis.jobTitle, company: analysis.company, score: analysis.score, recommendations: list },
+      data: { analysisId: analysis._id, jobTitle: analysis.jobTitle, company: analysis.company, score: analysis.score, potentialScore: analysis.potentialScore, recommendations: list },
     });
   } catch (err) {
     res.status(500).json({ success: false, error: 'Could not load recommendations.' });

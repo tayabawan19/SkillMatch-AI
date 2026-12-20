@@ -4,6 +4,7 @@ import { apiFetch } from '../api.js';
 import StepIndicator from '../components/StepIndicator.jsx';
 import ResumeEditor from '../components/ResumeEditor.jsx';
 import Status from '../components/Status.jsx';
+import Icon from '../components/Icon.jsx';
 
 const MAX_SIZE = 4 * 1024 * 1024; // 4 MB, same limit as the server
 
@@ -18,9 +19,8 @@ function UploadResume() {
   const [resume, setResume] = useState(null);
   const [saving, setSaving] = useState(false);
 
-  // Checks the chosen file's type and size in the browser (Lab 7 style validation).
-  function handleFileChange(event) {
-    const chosen = event.target.files[0];
+  // Checks the chosen (or dropped) file's type and size in the browser (Lab 7 style validation).
+  function chooseFile(chosen) {
     setError('');
     setFile(null);
     if (!chosen) return;
@@ -30,21 +30,24 @@ function UploadResume() {
     setFile(chosen);
   }
 
+  // Drag & drop: preventDefault stops the browser from opening the file itself (Lab 7 events).
+  function handleDrop(event) {
+    event.preventDefault();
+    chooseFile(event.dataTransfer.files[0]);
+  }
+
   // Sends the file (as FormData) or the pasted text to the server for parsing.
   async function handleUpload(event) {
     event.preventDefault();
     if (mode === 'file' && !file) return setError('Please choose a file first.');
     if (mode === 'paste' && pasted.trim().length < 200) return setError('Please paste at least 200 characters.');
-
     setStatus('loading');
     setError('');
     try {
-      let body;
+      let body = { text: pasted };
       if (mode === 'file') {
         body = new FormData();
         body.append('resume', file);
-      } else {
-        body = { text: pasted };
       }
       const json = await apiFetch('/resumes', { method: 'POST', body });
       setResume(json.data);
@@ -68,65 +71,89 @@ function UploadResume() {
     }
   }
 
-  const tabClass = (name) =>
-    `rounded-lg px-4 py-2 text-sm font-medium ${mode === name ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'}`;
+  // Throws away the parsed resume on screen so the student can upload again.
+  function startOver() {
+    setResume(null);
+    setStatus('idle');
+    setFile(null);
+  }
 
   return (
     <>
       <StepIndicator current={1} />
-      <header className="mb-6">
-        <h1 className="text-2xl font-bold">Upload your resume</h1>
-        <p className="text-slate-500">Text-based PDF or .txt, up to 4 MB. Scanned images are not supported.</p>
+      <header className="mb-8 text-center">
+        <span className="rounded-md bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700">AI resume parser</span>
+        <h1 className="mt-3 text-4xl font-bold tracking-tight">Upload Your Resume</h1>
+        <p className="mx-auto mt-2 max-w-xl text-slate-600">
+          SkillMatch AI will read your skills, experience and education so it can compare them with the job you want.
+        </p>
       </header>
 
       {!resume && (
-        <section className="rounded-xl bg-white p-6 shadow-sm">
-          <div className="mb-4 flex gap-2">
-            <button type="button" className={tabClass('file')} onClick={() => setMode('file')}>Upload file</button>
-            <button type="button" className={tabClass('paste')} onClick={() => setMode('paste')}>Paste text</button>
-          </div>
-          <form onSubmit={handleUpload} className="space-y-4">
-            {mode === 'file' ? (
-              <label className="block cursor-pointer rounded-xl border-2 border-dashed border-slate-300 p-8 text-center hover:border-indigo-400">
-                <span className="block font-medium">{file ? file.name : 'Click to choose a PDF or .txt file'}</span>
-                <span className="text-sm text-slate-500">{file ? `${(file.size / 1024).toFixed(0)} KB` : 'Max 4 MB'}</span>
-                <input type="file" accept=".pdf,.txt,application/pdf,text/plain" onChange={handleFileChange} className="sr-only" />
-              </label>
-            ) : (
-              <div>
-                <textarea rows="10" value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength="15000"
-                  placeholder="Paste the full text of your resume here"
-                  className="w-full rounded-lg border border-slate-300 p-3 text-sm focus:border-indigo-500 focus:outline-none" />
-                <p className="text-right text-xs text-slate-500">{pasted.length} / 15000</p>
-              </div>
-            )}
-            {error && status !== 'error' && <p className="text-sm text-red-600" role="alert">{error}</p>}
-            <Status status={status} error={error} loadingText="Reading your resume with AI (this can take 10-20 seconds)..." />
+        <form onSubmit={handleUpload} className="mx-auto max-w-3xl space-y-4">
+          {mode === 'file' ? (
+            <label onDragOver={(e) => e.preventDefault()} onDrop={handleDrop}
+              className="block cursor-pointer rounded-2xl border-2 border-dashed border-indigo-300 bg-white p-10 text-center hover:border-indigo-500">
+              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-slate-100 text-indigo-700"><Icon name="upload" className="h-7 w-7" /></span>
+              <span className="mt-4 block text-lg font-medium">
+                {file ? file.name : <>Drag &amp; drop your resume PDF here, or <span className="text-indigo-700 underline">browse files</span></>}
+              </span>
+              <span className="mt-1 block text-sm text-slate-500">{file ? `${(file.size / 1024).toFixed(0)} KB` : 'Supports text-based PDF or TXT up to 4 MB'}</span>
+              <input type="file" accept=".pdf,.txt,application/pdf,text/plain" onChange={(e) => chooseFile(e.target.files[0])} className="sr-only" />
+            </label>
+          ) : (
+            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+              <textarea rows="10" value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength="15000"
+                placeholder="Paste the full text of your resume here"
+                className="w-full rounded-lg bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+              <p className="text-right text-xs text-slate-500">{pasted.length} / 15000</p>
+            </div>
+          )}
+          <button type="button" onClick={() => setMode(mode === 'file' ? 'paste' : 'file')} className="text-sm text-indigo-700 hover:underline">
+            {mode === 'file' ? 'No PDF? Paste your resume text instead' : 'Upload a file instead'}
+          </button>
+          {error && status !== 'error' && <p className="text-sm text-red-600" role="alert">{error}</p>}
+          <Status status={status} error={error} loadingText="Reading your resume with AI (this can take 10-20 seconds)..." />
+          <div className="text-right">
             <button disabled={status === 'loading'}
-              className="rounded-lg bg-indigo-600 px-6 py-2.5 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60">
-              Upload &amp; Parse
+              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60">
+              Upload &amp; Parse <Icon name="arrow" className="h-4 w-4" />
             </button>
-          </form>
-        </section>
+          </div>
+        </form>
       )}
 
       {resume && (
-        <section className="rounded-xl bg-white p-6 shadow-sm">
-          <h2 className="mb-1 text-lg font-semibold">Check what we found in {resume.fileName}</h2>
-          <p className="mb-4 text-sm text-slate-500">Remove anything wrong and add anything missing. Only confirmed data is used.</p>
-          <ResumeEditor parsed={resume.parsed} onChange={(parsed) => setResume({ ...resume, parsed })} />
-          {error && <p className="mt-4 text-sm text-red-600" role="alert">{error}</p>}
-          <footer className="mt-6 flex flex-wrap gap-3">
+        <div className="mx-auto max-w-4xl space-y-6">
+          <section className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 text-slate-600"><Icon name="file" /></span>
+            <div className="flex-1">
+              <p className="font-medium">{resume.fileName}</p>
+              <p className="flex items-center gap-1 text-sm text-emerald-700"><span className="h-2 w-2 rounded-full bg-emerald-600"></span> Successfully parsed</p>
+            </div>
+            <button onClick={startOver} className="flex items-center gap-1 text-sm text-slate-600 hover:text-indigo-700"><Icon name="refresh" className="h-4 w-4" /> Re-upload</button>
+          </section>
+
+          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <header className="mb-6 flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700"><Icon name="sparkles" /></span>
+              <div>
+                <h2 className="text-lg font-medium">Parsed Resume Preview</h2>
+                <p className="text-sm text-slate-500">Check what SkillMatch AI found. Remove anything wrong and add anything missing.</p>
+              </div>
+            </header>
+            <ResumeEditor parsed={resume.parsed} onChange={(parsed) => setResume({ ...resume, parsed })} />
+          </section>
+
+          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+          <footer className="flex flex-wrap items-center justify-between gap-3">
+            <button onClick={startOver} className="flex items-center gap-2 text-sm text-slate-600 hover:text-red-600"><Icon name="refresh" className="h-4 w-4" /> Discard &amp; Start Over</button>
             <button onClick={handleConfirm} disabled={saving}
-              className="rounded-lg bg-indigo-600 px-6 py-2.5 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60">
-              {saving ? 'Saving...' : 'Confirm & Continue'}
-            </button>
-            <button onClick={() => { setResume(null); setStatus('idle'); setFile(null); }}
-              className="rounded-lg border border-slate-300 px-6 py-2.5 hover:bg-slate-50">
-              Upload a different resume
+              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60">
+              {saving ? 'Saving...' : 'Confirm & Continue to Job Description'} <Icon name="arrow" className="h-4 w-4" />
             </button>
           </footer>
-        </section>
+        </div>
       )}
     </>
   );
