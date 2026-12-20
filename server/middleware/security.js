@@ -1,6 +1,6 @@
 const helmet = require('helmet');
 const cors = require('cors');
-const rateLimit = require('express-rate-limit');
+const { rateLimit } = require('express-rate-limit');
 const mongoSanitize = require('express-mongo-sanitize');
 
 // helmet: sets safe HTTP headers (e.g. X-Content-Type-Options, no X-Powered-By) (Lab 15).
