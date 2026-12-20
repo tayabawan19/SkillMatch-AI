@@ -4,7 +4,7 @@ COMSATS CSC336 Web Technologies project. A student uploads a resume (PDF/text) a
 
 ## Stack
 - client/: Vite + React 18, react-router-dom, Tailwind CSS, fetch (no axios, no state library), Recharts for ONE history chart only
-- server/: Node 22+, Express 4, Mongoose, jsonwebtoken, bcryptjs, helmet, cors, express-rate-limit, express-mongo-sanitize, multer (memory storage), pdf-parse, pdfkit, nodemailer
+- server/: Node 22+, Express 4, Mongoose, jsonwebtoken, bcryptjs, helmet, cors, express-rate-limit, express-mongo-sanitize, multer (memory storage), unpdf (PDF text), pdfkit, nodemailer
 - api/index.js: Vercel entry, just re-exports the Express app
 - MongoDB Atlas. AI: Gemini API through server/services/gemini.js
 - Deploy: ONE Vercel project (static client build + Express function at /api)
