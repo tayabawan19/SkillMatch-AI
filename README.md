@@ -99,7 +99,7 @@ npm run dev                     # API on :5000, React on http://localhost:5173
 | `MONGODB_URI` | Atlas → your cluster → Connect → Drivers. Put a database name before the `?`, e.g. `.../skillmatch?retryWrites=true` |
 | `JWT_SECRET` | any long random string: `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"` |
 | `GEMINI_API_KEY` | https://aistudio.google.com/apikey |
-| `GEMINI_MODEL` | e.g. `gemini-3.8-flash` (see https://ai.google.dev/gemini-api/docs/models) |
+| `GEMINI_MODEL` | e.g. `gemini-3.5-flash-lite`: fast (about 2 s per call). Bigger "flash" models think for 20-35 s per call and can exceed Vercel's 60 s limit (see https://ai.google.dev/gemini-api/docs/models) |
 | `SMTP_HOST`, `SMTP_PORT` | Gmail: `smtp.gmail.com`, `465` |
 | `SMTP_USER`, `SMTP_PASS` | your Gmail address and a 16-character **App Password** (Google Account → Security → 2-Step Verification → App passwords) |
 | `MAIL_FROM` | e.g. `SkillMatch AI <you@gmail.com>` |

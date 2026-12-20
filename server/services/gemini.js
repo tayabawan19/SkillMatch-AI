@@ -17,7 +17,7 @@ function wrapUntrusted(label, text) {
 // Sends one request to Gemini and returns the text of its answer.
 async function callGemini(prompt) {
   const apiKey = process.env.GEMINI_API_KEY;
-  const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
   if (!apiKey) throw new Error('GEMINI_API_KEY is not set.');
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
