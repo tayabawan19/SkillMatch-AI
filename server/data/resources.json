@@ -1,0 +1,1813 @@
+[
+  {
+    "skillTags": [
+      "javascript"
+    ],
+    "title": "JavaScript Guide",
+    "provider": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 20,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "javascript"
+    ],
+    "title": "The Modern JavaScript Tutorial",
+    "provider": "javascript.info",
+    "url": "https://javascript.info/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 40,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "javascript"
+    ],
+    "title": "JavaScript Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/javascript",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "javascript",
+      "problem solving"
+    ],
+    "title": "JavaScript Track (practice exercises)",
+    "provider": "Exercism",
+    "url": "https://exercism.org/tracks/javascript",
+    "type": "Practice",
+    "cost": "Free",
+    "hours": 30,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "typescript"
+    ],
+    "title": "TypeScript Handbook",
+    "provider": "TypeScript (Microsoft)",
+    "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 15,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "typescript"
+    ],
+    "title": "TypeScript Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/typescript",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "typescript",
+      "react"
+    ],
+    "title": "Using TypeScript with React",
+    "provider": "React (official)",
+    "url": "https://react.dev/learn/typescript",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "html"
+    ],
+    "title": "Learn HTML",
+    "provider": "web.dev (Google)",
+    "url": "https://web.dev/learn/html",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 10,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "html"
+    ],
+    "title": "Structuring content with HTML",
+    "provider": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 12,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "css"
+    ],
+    "title": "Learn CSS",
+    "provider": "web.dev (Google)",
+    "url": "https://web.dev/learn/css",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 15,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "css"
+    ],
+    "title": "CSS styling basics",
+    "provider": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Styling_basics",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 12,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "responsive design",
+      "css"
+    ],
+    "title": "Learn Responsive Design",
+    "provider": "web.dev (Google)",
+    "url": "https://web.dev/learn/design",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 8,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "responsive design",
+      "html",
+      "css"
+    ],
+    "title": "Responsive Web Design Certification",
+    "provider": "freeCodeCamp",
+    "url": "https://www.freecodecamp.org/learn/2022/responsive-web-design/",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 300,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "web accessibility"
+    ],
+    "title": "Learn Accessibility",
+    "provider": "web.dev (Google)",
+    "url": "https://web.dev/learn/accessibility",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 8,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "web accessibility"
+    ],
+    "title": "Introduction to Web Accessibility",
+    "provider": "W3C WAI",
+    "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/",
+    "type": "Article",
+    "cost": "Free",
+    "hours": 1,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "tailwind css"
+    ],
+    "title": "Tailwind CSS: Installing with Vite",
+    "provider": "Tailwind Labs",
+    "url": "https://tailwindcss.com/docs/installation/using-vite",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "bootstrap"
+    ],
+    "title": "Bootstrap 5 Getting Started",
+    "provider": "Bootstrap",
+    "url": "https://getbootstrap.com/docs/5.3/getting-started/introduction/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "react"
+    ],
+    "title": "Learn React (Quick Start)",
+    "provider": "React (official)",
+    "url": "https://react.dev/learn",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 10,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "react"
+    ],
+    "title": "Tutorial: Tic-Tac-Toe",
+    "provider": "React (official)",
+    "url": "https://react.dev/learn/tutorial-tic-tac-toe",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "react"
+    ],
+    "title": "React Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/react",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "react",
+      "unit testing"
+    ],
+    "title": "React Testing Library Introduction",
+    "provider": "Testing Library",
+    "url": "https://testing-library.com/docs/react-testing-library/intro/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "redux"
+    ],
+    "title": "Redux Essentials Tutorial",
+    "provider": "Redux (official)",
+    "url": "https://redux.js.org/tutorials/essentials/part-1-overview-concepts",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 8,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "next.js"
+    ],
+    "title": "Learn Next.js",
+    "provider": "Vercel",
+    "url": "https://nextjs.org/learn",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 10,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "vue.js"
+    ],
+    "title": "Vue.js Guide",
+    "provider": "Vue.js (official)",
+    "url": "https://vuejs.org/guide/introduction.html",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 12,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "angular"
+    ],
+    "title": "Angular Tutorials",
+    "provider": "Angular (Google)",
+    "url": "https://angular.dev/tutorials",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 10,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "react native"
+    ],
+    "title": "React Native: Get Started",
+    "provider": "React Native (Meta)",
+    "url": "https://reactnative.dev/docs/getting-started",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 10,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "react native",
+      "expo"
+    ],
+    "title": "Expo Tutorial: Build your first app",
+    "provider": "Expo",
+    "url": "https://docs.expo.dev/tutorial/introduction/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 6,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "expo"
+    ],
+    "title": "Expo Documentation",
+    "provider": "Expo",
+    "url": "https://docs.expo.dev/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 5,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "react native",
+      "android",
+      "ios"
+    ],
+    "title": "React Native Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/react-native",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "node.js"
+    ],
+    "title": "Introduction to Node.js",
+    "provider": "Node.js (official)",
+    "url": "https://nodejs.org/learn/getting-started/introduction-to-nodejs",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 8,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "node.js"
+    ],
+    "title": "Node.js Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/nodejs",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "node.js",
+      "express"
+    ],
+    "title": "NodeJS Course",
+    "provider": "The Odin Project",
+    "url": "https://www.theodinproject.com/paths/full-stack-javascript/courses/nodejs",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 60,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "express"
+    ],
+    "title": "Express Getting Started",
+    "provider": "Express (official)",
+    "url": "https://expressjs.com/en/starter/installing/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "express",
+      "node.js"
+    ],
+    "title": "Express web framework (Node.js)",
+    "provider": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/Express_Nodejs",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 20,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "mongodb"
+    ],
+    "title": "MongoDB University",
+    "provider": "MongoDB",
+    "url": "https://learn.mongodb.com/",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 10,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "mongodb"
+    ],
+    "title": "MongoDB CRUD Operations",
+    "provider": "MongoDB",
+    "url": "https://www.mongodb.com/docs/manual/crud/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "mongodb"
+    ],
+    "title": "Mongoose Documentation",
+    "provider": "Mongoose",
+    "url": "https://mongoosejs.com/docs/index.html",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "nosql",
+      "mongodb"
+    ],
+    "title": "MongoDB Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/mongodb",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "sql"
+    ],
+    "title": "SQLBolt interactive lessons",
+    "provider": "SQLBolt",
+    "url": "https://sqlbolt.com/",
+    "type": "Practice",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "sql"
+    ],
+    "title": "Intro to SQL",
+    "provider": "Kaggle Learn",
+    "url": "https://www.kaggle.com/learn/intro-to-sql",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "sql"
+    ],
+    "title": "SQL Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/sql",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "postgresql",
+      "sql"
+    ],
+    "title": "PostgreSQL Tutorial",
+    "provider": "PostgreSQL (official)",
+    "url": "https://www.postgresql.org/docs/current/tutorial.html",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 6,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "mysql",
+      "sql"
+    ],
+    "title": "MySQL Tutorial",
+    "provider": "MySQL (Oracle)",
+    "url": "https://dev.mysql.com/doc/refman/8.4/en/tutorial.html",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "redis"
+    ],
+    "title": "Redis Documentation",
+    "provider": "Redis",
+    "url": "https://redis.io/docs/latest/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "firebase"
+    ],
+    "title": "Add Firebase to your web app",
+    "provider": "Firebase (Google)",
+    "url": "https://firebase.google.com/docs/web/setup",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "rest apis",
+      "http"
+    ],
+    "title": "An overview of HTTP",
+    "provider": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "rest apis"
+    ],
+    "title": "Web API Design Best Practices",
+    "provider": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design",
+    "type": "Article",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "rest apis"
+    ],
+    "title": "API Design Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/api-design",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "graphql"
+    ],
+    "title": "Learn GraphQL",
+    "provider": "GraphQL Foundation",
+    "url": "https://graphql.org/learn/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 5,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "git",
+      "github"
+    ],
+    "title": "Pro Git (free book)",
+    "provider": "git-scm.com",
+    "url": "https://git-scm.com/book/en/v2",
+    "type": "Book",
+    "cost": "Free",
+    "hours": 15,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "git"
+    ],
+    "title": "Learn Git Branching (interactive)",
+    "provider": "learngitbranching.js.org",
+    "url": "https://learngitbranching.js.org/",
+    "type": "Practice",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "github",
+      "git"
+    ],
+    "title": "Introduction to GitHub",
+    "provider": "GitHub Skills",
+    "url": "https://github.com/skills/introduction-to-github",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 1,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "git",
+      "github"
+    ],
+    "title": "Git and GitHub Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/git-github",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "github actions",
+      "ci/cd"
+    ],
+    "title": "Hello GitHub Actions",
+    "provider": "GitHub Skills",
+    "url": "https://github.com/skills/hello-github-actions",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 1,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "github actions",
+      "ci/cd"
+    ],
+    "title": "GitHub Actions Documentation",
+    "provider": "GitHub Docs",
+    "url": "https://docs.github.com/en/actions",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 5,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "docker"
+    ],
+    "title": "Docker Learn: guides and paths",
+    "provider": "Docker Docs",
+    "url": "https://docs.docker.com/learn/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 5,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "docker"
+    ],
+    "title": "Get started with Docker containers",
+    "provider": "Docker Docs",
+    "url": "https://docs.docker.com/learn/paths/get-started-with-docker-containers/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "docker"
+    ],
+    "title": "Docker Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/docker",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "kubernetes"
+    ],
+    "title": "Learn Kubernetes Basics",
+    "provider": "Kubernetes (official)",
+    "url": "https://kubernetes.io/docs/tutorials/kubernetes-basics/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "kubernetes"
+    ],
+    "title": "Kubernetes Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/kubernetes",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "ci/cd",
+      "docker",
+      "kubernetes",
+      "linux"
+    ],
+    "title": "DevOps Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/devops",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "linux",
+      "bash"
+    ],
+    "title": "The Linux Command Line for Beginners",
+    "provider": "Ubuntu",
+    "url": "https://ubuntu.com/tutorials/command-line-for-beginners",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "linux",
+      "bash"
+    ],
+    "title": "The Linux Command Line (free book)",
+    "provider": "LinuxCommand.org",
+    "url": "https://linuxcommand.org/tlcl.php",
+    "type": "Book",
+    "cost": "Free",
+    "hours": 25,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "bash"
+    ],
+    "title": "Writing Shell Scripts",
+    "provider": "LinuxCommand.org",
+    "url": "https://linuxcommand.org/lc3_writing_shell_scripts.php",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 6,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "linux"
+    ],
+    "title": "Linux Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/linux",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "aws"
+    ],
+    "title": "Getting Started with AWS",
+    "provider": "Amazon Web Services",
+    "url": "https://aws.amazon.com/getting-started/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 5,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "aws"
+    ],
+    "title": "AWS Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/aws",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "azure"
+    ],
+    "title": "Azure Fundamentals: Describe cloud concepts",
+    "provider": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/training/paths/microsoft-azure-fundamentals-describe-cloud-concepts/",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "google cloud"
+    ],
+    "title": "Google Skills (Google Cloud training)",
+    "provider": "Google Cloud",
+    "url": "https://www.skills.google/",
+    "type": "Course",
+    "cost": "Free audit",
+    "hours": 10,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "terraform"
+    ],
+    "title": "Terraform Tutorials",
+    "provider": "HashiCorp",
+    "url": "https://developer.hashicorp.com/terraform/tutorials",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 6,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "monitoring",
+      "prometheus"
+    ],
+    "title": "Prometheus: Getting Started",
+    "provider": "Prometheus",
+    "url": "https://prometheus.io/docs/prometheus/latest/getting_started/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "monitoring",
+      "grafana"
+    ],
+    "title": "Grafana Tutorials",
+    "provider": "Grafana Labs",
+    "url": "https://grafana.com/tutorials/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "networking",
+      "http"
+    ],
+    "title": "How does the Internet work?",
+    "provider": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
+    "type": "Article",
+    "cost": "Free",
+    "hours": 1,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "jest",
+      "unit testing"
+    ],
+    "title": "Jest: Getting Started",
+    "provider": "Jest",
+    "url": "https://jestjs.io/docs/getting-started",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "playwright",
+      "test automation"
+    ],
+    "title": "Playwright: Installation and first test",
+    "provider": "Playwright (Microsoft)",
+    "url": "https://playwright.dev/docs/intro",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "cypress",
+      "test automation"
+    ],
+    "title": "Cypress Documentation",
+    "provider": "Cypress",
+    "url": "https://docs.cypress.io/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 5,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "selenium",
+      "test automation"
+    ],
+    "title": "Selenium Documentation",
+    "provider": "Selenium",
+    "url": "https://www.selenium.dev/documentation/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 6,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "postman",
+      "api testing"
+    ],
+    "title": "Postman Learning Center",
+    "provider": "Postman",
+    "url": "https://learning.postman.com/docs/getting-started/overview/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "software testing",
+      "test automation",
+      "unit testing"
+    ],
+    "title": "QA Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/qa",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "python"
+    ],
+    "title": "The Python Tutorial",
+    "provider": "Python (official)",
+    "url": "https://docs.python.org/3/tutorial/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 15,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "python"
+    ],
+    "title": "CS50's Introduction to Programming with Python",
+    "provider": "Harvard (CS50)",
+    "url": "https://cs50.harvard.edu/python/",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 40,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "python"
+    ],
+    "title": "Python for Everybody",
+    "provider": "py4e.com",
+    "url": "https://www.py4e.com/",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 40,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "pandas",
+      "data cleaning"
+    ],
+    "title": "Pandas",
+    "provider": "Kaggle Learn",
+    "url": "https://www.kaggle.com/learn/pandas",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "pandas"
+    ],
+    "title": "pandas: Getting Started",
+    "provider": "pandas (official)",
+    "url": "https://pandas.pydata.org/docs/getting_started/index.html",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "data cleaning"
+    ],
+    "title": "Data Cleaning",
+    "provider": "Kaggle Learn",
+    "url": "https://www.kaggle.com/learn/data-cleaning",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "numpy"
+    ],
+    "title": "NumPy: the absolute basics for beginners",
+    "provider": "NumPy (official)",
+    "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "matplotlib",
+      "data visualization"
+    ],
+    "title": "Matplotlib Tutorials",
+    "provider": "Matplotlib",
+    "url": "https://matplotlib.org/stable/tutorials/index.html",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "seaborn",
+      "data visualization"
+    ],
+    "title": "Seaborn Tutorial",
+    "provider": "seaborn",
+    "url": "https://seaborn.pydata.org/tutorial.html",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "data visualization"
+    ],
+    "title": "Data Visualization",
+    "provider": "Kaggle Learn",
+    "url": "https://www.kaggle.com/learn/data-visualization",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "jupyter"
+    ],
+    "title": "Project Jupyter Documentation",
+    "provider": "Project Jupyter",
+    "url": "https://docs.jupyter.org/en/latest/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "linear algebra"
+    ],
+    "title": "Essence of Linear Algebra (video series)",
+    "provider": "3Blue1Brown (YouTube)",
+    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+    "type": "Video",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "excel"
+    ],
+    "title": "Excel help and learning",
+    "provider": "Microsoft Support",
+    "url": "https://support.microsoft.com/en-us/excel/",
+    "type": "Guide",
+    "cost": "Free",
+    "hours": 6,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "power bi"
+    ],
+    "title": "Power BI training",
+    "provider": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 10,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "tableau"
+    ],
+    "title": "Free Training Videos",
+    "provider": "Tableau",
+    "url": "https://www.tableau.com/learn/training",
+    "type": "Video",
+    "cost": "Free",
+    "hours": 6,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "machine learning"
+    ],
+    "title": "Machine Learning Crash Course",
+    "provider": "Google for Developers",
+    "url": "https://developers.google.com/machine-learning/crash-course",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 15,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "machine learning"
+    ],
+    "title": "Intro to Machine Learning",
+    "provider": "Kaggle Learn",
+    "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "machine learning"
+    ],
+    "title": "Machine Learning Specialization (Andrew Ng)",
+    "provider": "Coursera / DeepLearning.AI",
+    "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+    "type": "Course",
+    "cost": "Free audit",
+    "hours": 90,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "scikit-learn",
+      "machine learning"
+    ],
+    "title": "scikit-learn: Getting Started",
+    "provider": "scikit-learn",
+    "url": "https://scikit-learn.org/stable/getting_started.html",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "deep learning",
+      "pytorch"
+    ],
+    "title": "Practical Deep Learning for Coders",
+    "provider": "fast.ai",
+    "url": "https://course.fast.ai/",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 40,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "pytorch",
+      "deep learning"
+    ],
+    "title": "Learn the Basics",
+    "provider": "PyTorch (official)",
+    "url": "https://pytorch.org/tutorials/beginner/basics/intro.html",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 5,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "tensorflow",
+      "deep learning"
+    ],
+    "title": "TensorFlow Tutorials",
+    "provider": "TensorFlow (Google)",
+    "url": "https://www.tensorflow.org/tutorials",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 10,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "keras",
+      "deep learning"
+    ],
+    "title": "Getting started with Keras",
+    "provider": "Keras",
+    "url": "https://keras.io/getting_started/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "nlp",
+      "deep learning"
+    ],
+    "title": "LLM Course (Transformers and NLP)",
+    "provider": "Hugging Face",
+    "url": "https://huggingface.co/learn/llm-course/chapter1/1",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 20,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "flask"
+    ],
+    "title": "Flask Tutorial",
+    "provider": "Pallets (Flask)",
+    "url": "https://flask.palletsprojects.com/en/stable/tutorial/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 5,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "fastapi"
+    ],
+    "title": "FastAPI Tutorial - User Guide",
+    "provider": "FastAPI",
+    "url": "https://fastapi.tiangolo.com/tutorial/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 8,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "django"
+    ],
+    "title": "Writing your first Django app",
+    "provider": "Django (official)",
+    "url": "https://docs.djangoproject.com/en/stable/intro/tutorial01/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 6,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "java",
+      "oop"
+    ],
+    "title": "Learn Java",
+    "provider": "dev.java (Oracle)",
+    "url": "https://dev.java/learn/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 30,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "c++"
+    ],
+    "title": "Learn C++",
+    "provider": "LearnCpp.com",
+    "url": "https://www.learncpp.com/",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 50,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "c#"
+    ],
+    "title": "C# documentation and tutorials",
+    "provider": "Microsoft Learn",
+    "url": "https://learn.microsoft.com/en-us/dotnet/csharp/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 20,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "oop",
+      "javascript"
+    ],
+    "title": "Object-oriented programming in JavaScript",
+    "provider": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Advanced_JavaScript_objects/Object-oriented_programming",
+    "type": "Article",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "android",
+      "kotlin"
+    ],
+    "title": "Android Basics with Compose",
+    "provider": "Android Developers (Google)",
+    "url": "https://developer.android.com/courses/android-basics-compose/course",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 60,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "ios",
+      "swift"
+    ],
+    "title": "Learn SwiftUI tutorials",
+    "provider": "Apple Developer",
+    "url": "https://developer.apple.com/tutorials/swiftui",
+    "type": "Tutorial",
+    "cost": "Free",
+    "hours": 10,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "flutter",
+      "dart"
+    ],
+    "title": "Get started with Flutter",
+    "provider": "Flutter (Google)",
+    "url": "https://docs.flutter.dev/get-started",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 10,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "data structures and algorithms",
+      "problem solving"
+    ],
+    "title": "CS50x: Introduction to Computer Science",
+    "provider": "Harvard (CS50)",
+    "url": "https://cs50.harvard.edu/x/",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 100,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "data structures and algorithms"
+    ],
+    "title": "Introduction to Algorithms (6.006)",
+    "provider": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 60,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "data structures and algorithms"
+    ],
+    "title": "Data Structures and Algorithms Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/datastructures-and-algorithms",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "system design"
+    ],
+    "title": "The System Design Primer",
+    "provider": "GitHub (donnemartin)",
+    "url": "https://github.com/donnemartin/system-design-primer",
+    "type": "Guide",
+    "cost": "Free",
+    "hours": 20,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "system design"
+    ],
+    "title": "System Design Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/system-design",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "jwt",
+      "authentication"
+    ],
+    "title": "Introduction to JSON Web Tokens",
+    "provider": "jwt.io (Auth0)",
+    "url": "https://www.jwt.io/introduction",
+    "type": "Article",
+    "cost": "Free",
+    "hours": 1,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "authentication",
+      "web security"
+    ],
+    "title": "Authentication Cheat Sheet",
+    "provider": "OWASP",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+    "type": "Article",
+    "cost": "Free",
+    "hours": 1,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "web security",
+      "owasp top 10"
+    ],
+    "title": "OWASP Top Ten",
+    "provider": "OWASP",
+    "url": "https://owasp.org/projects/top-ten",
+    "type": "Article",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "agile"
+    ],
+    "title": "Agile Coach",
+    "provider": "Atlassian",
+    "url": "https://www.atlassian.com/agile",
+    "type": "Guide",
+    "cost": "Free",
+    "hours": 4,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "agile"
+    ],
+    "title": "The Scrum Guide",
+    "provider": "Scrum.org (Schwaber & Sutherland)",
+    "url": "https://scrumguides.org/scrum-guide.html",
+    "type": "Guide",
+    "cost": "Free",
+    "hours": 1,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "jira",
+      "agile"
+    ],
+    "title": "Jira Guides",
+    "provider": "Atlassian",
+    "url": "https://www.atlassian.com/software/jira/guides/getting-started/introduction",
+    "type": "Guide",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "communication"
+    ],
+    "title": "Technical Writing Courses",
+    "provider": "Google for Developers",
+    "url": "https://developers.google.com/tech-writing",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 6,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "teamwork",
+      "communication"
+    ],
+    "title": "Team Playbook",
+    "provider": "Atlassian",
+    "url": "https://www.atlassian.com/team-playbook",
+    "type": "Guide",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "ui/ux design",
+      "figma"
+    ],
+    "title": "Laws of UX",
+    "provider": "lawsofux.com",
+    "url": "https://lawsofux.com/",
+    "type": "Guide",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "ui/ux design"
+    ],
+    "title": "UX Design Roadmap",
+    "provider": "roadmap.sh",
+    "url": "https://roadmap.sh/ux-design",
+    "type": "Roadmap",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "figma"
+    ],
+    "title": "Figma Learn (Help Center)",
+    "provider": "Figma",
+    "url": "https://help.figma.com/hc/en-us",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 3,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "vite"
+    ],
+    "title": "Vite Guide",
+    "provider": "Vite",
+    "url": "https://vite.dev/guide/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "npm"
+    ],
+    "title": "About npm",
+    "provider": "npm Docs",
+    "url": "https://docs.npmjs.com/about-npm/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 1,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "webpack"
+    ],
+    "title": "Webpack Concepts",
+    "provider": "webpack",
+    "url": "https://webpack.js.org/concepts/",
+    "type": "Documentation",
+    "cost": "Free",
+    "hours": 2,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "networking"
+    ],
+    "title": "What is a domain name?",
+    "provider": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name",
+    "type": "Article",
+    "cost": "Free",
+    "hours": 1,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "statistics"
+    ],
+    "title": "OpenIntro Statistics (free textbook)",
+    "provider": "OpenIntro",
+    "url": "https://www.openintro.org/book/os/",
+    "type": "Book",
+    "cost": "Free",
+    "hours": 40,
+    "level": "Beginner",
+    "verifiedAt": "2026-12-20"
+  },
+  {
+    "skillTags": [
+      "linear algebra"
+    ],
+    "title": "Linear Algebra (18.06)",
+    "provider": "MIT OpenCourseWare",
+    "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/",
+    "type": "Course",
+    "cost": "Free",
+    "hours": 40,
+    "level": "Intermediate",
+    "verifiedAt": "2026-12-20"
+  }
+]

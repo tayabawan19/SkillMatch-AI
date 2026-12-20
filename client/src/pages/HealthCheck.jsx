@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Status from '../components/Status.jsx';
 
 // Page: calls GET /api/health and shows whether the API and database work (Lab 7 fetch + Lab 14).
-function Home() {
+function HealthCheck() {
   const [status, setStatus] = useState('loading');
   const [error, setError] = useState('');
   const [health, setHealth] = useState(null);
@@ -37,4 +37,4 @@ function Home() {
   );
 }
 
-export default Home;
+export default HealthCheck;
