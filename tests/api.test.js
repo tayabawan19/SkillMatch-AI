@@ -47,7 +47,9 @@ test('full API flow and ownership checks', { skip }, async () => {
 
   const mongoose = require('mongoose');
   const app = require('../server/app');
+  const connectDB = require('../server/db');
   const Resource = require('../server/models/Resource');
+  await connectDB(); // connect before we use any model directly
   const server = app.listen(0);
   const base = `http://localhost:${server.address().port}/api`;
 
@@ -138,15 +140,15 @@ test('full API flow and ownership checks', { skip }, async () => {
     // Owner can delete.
     assert.strictEqual((await call('DELETE', `/analyses/${analysisId}`, tokenA)).status, 200);
   } finally {
-    // Clean up everything this test created.
+    // Clean up everything this test created, then always stop the server.
+    global.fetch = realFetch;
+    server.close();
     const User = require('../server/models/User');
     const users = await User.find({ email: { $in: [emailA, emailB] } });
     const ids = users.map((u) => u._id);
     await Promise.all(['Resume', 'Job', 'Analysis'].map((name) => mongoose.model(name).deleteMany({ user: { $in: ids } })));
     await User.deleteMany({ _id: { $in: ids } });
     if (resource) await Resource.deleteOne({ _id: resource._id });
-    global.fetch = realFetch;
-    server.close();
     await mongoose.connection.close();
   }
 });

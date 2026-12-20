@@ -41,7 +41,8 @@ function calculateScore(skills) {
 
 // The score the student would get if every gap were closed (every skill treated as matched).
 function calculatePotentialScore(skills) {
-  const allMatched = skills.map((skill) => ({ ...skill, status: 'matched' }));
+  // We copy the fields by name (not with ...spread) so this also works for Mongoose sub-documents.
+  const allMatched = skills.map((skill) => ({ name: skill.name, kind: skill.kind, status: 'matched' }));
   return calculateScore(allMatched).score;
 }
 
@@ -56,7 +57,9 @@ function getPriority(skill) {
 // How many points the score would go up if this ONE skill were matched (used to show "impact").
 function scoreIncreaseIfClosed(skills, skillName) {
   const before = calculateScore(skills).score;
-  const after = calculateScore(skills.map((s) => (s.name === skillName ? { ...s, status: 'matched' } : s))).score;
+  // Copy each skill's fields by name (spreading a Mongoose sub-document would lose them).
+  const changed = skills.map((s) => ({ name: s.name, kind: s.kind, status: s.name === skillName ? 'matched' : s.status }));
+  const after = calculateScore(changed).score;
   return after - before;
 }
 
