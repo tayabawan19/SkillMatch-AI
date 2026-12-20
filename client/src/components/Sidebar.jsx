@@ -52,7 +52,7 @@ function Sidebar() {
 
   return (
     <aside className="border-b border-zinc-200 bg-zinc-50 md:fixed md:inset-y-0 md:flex md:w-60 md:flex-col md:border-b-0 md:border-r">
-      <p className="mx-3 mt-3 flex justify-center rounded-lg bg-[#0f1512] px-1 py-2.5"><Logo cell={3.8} /></p>
+      <p className="px-4 pb-1 pt-5"><Logo cell={3.4} /></p>
 
       <nav className="flex gap-1 overflow-x-auto px-3 py-3 md:flex-col md:overflow-visible md:py-6">
         {LINKS.map(({ to, label, Icon }) => (
