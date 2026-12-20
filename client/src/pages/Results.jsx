@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, Download, Mail } from 'lucide-react';
 import { apiFetch, downloadReport } from '../api.js';
 import Status from '../components/Status.jsx';
-import StepIndicator from '../components/StepIndicator.jsx';
+import ScoreDonut from '../components/ScoreDonut.jsx';
 import SkillCard from '../components/SkillCard.jsx';
-import Icon from '../components/Icon.jsx';
 
+// Columns in the order a student should read them: gaps first. dot = the status colour.
 const COLUMNS = [
-  { status: 'matched', title: 'Matched Skills', note: 'Strong evidence in resume', icon: 'badge', head: 'bg-emerald-50 text-emerald-800', pill: 'bg-emerald-200 text-emerald-900', bar: 'bg-emerald-700', tile: 'bg-emerald-100 text-emerald-700' },
-  { status: 'partial', title: 'Partially Met Skills', note: 'Found, but needs more depth', icon: 'zap', head: 'bg-amber-50 text-amber-800', pill: 'bg-amber-200 text-amber-900', bar: 'bg-amber-400', tile: 'bg-amber-100 text-amber-600' },
-  { status: 'missing', title: 'Missing Skills', note: 'Priority gaps for this role', icon: 'flag', head: 'bg-red-50 text-red-700', pill: 'bg-red-200 text-red-900', bar: 'bg-red-600', tile: 'bg-red-100 text-red-600' },
+  { status: 'missing', title: 'Missing', note: 'Not found in your resume', dot: 'bg-red-600', empty: 'Nothing missing.' },
+  { status: 'partial', title: 'Partially met', note: 'Found, but not at the level asked', dot: 'bg-amber-500', empty: 'No partial matches.' },
+  { status: 'matched', title: 'Matched', note: 'Clear evidence in your resume', dot: 'bg-green-600', empty: 'No matches yet.' },
 ];
-const EMAIL_TEXT = { sent: 'A copy of this report was emailed to you.', failed: 'The email could not be sent.', skipped: 'Email is not set up on this server.', pending: '' };
+const PRIORITY_ORDER = { High: 0, Medium: 1, Low: 2 };
+const EMAIL_TEXT = { sent: 'A copy was emailed to you.', failed: 'The email could not be sent.', skipped: 'Email is not set up on this server.', pending: '' };
+const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600';
 
 // Page: Match Results for one analysis, loaded with useParams + useEffect (Lab 14).
 function Results() {
@@ -20,8 +23,9 @@ function Results() {
   const [error, setError] = useState('');
   const [analysis, setAnalysis] = useState(null);
   const [message, setMessage] = useState('');
+  const [attempt, setAttempt] = useState(0); // "Try again" adds 1, which re-runs the effect
 
-  // Load this analysis whenever the id in the URL changes.
+  // Load this analysis whenever the id in the URL changes (or the user retries).
   useEffect(() => {
     async function load() {
       setStatus('loading');
@@ -35,7 +39,7 @@ function Results() {
       }
     }
     load();
-  }, [id]);
+  }, [id, attempt]);
 
   // Downloads the PDF report.
   async function handleDownload() {
@@ -59,96 +63,94 @@ function Results() {
     }
   }
 
-  if (status !== 'ready') return <Status status={status} error={error} />;
+  if (status !== 'ready') return <Status status={status} error={error} onRetry={() => setAttempt(attempt + 1)} loadingText="Loading your results..." />;
 
   const total = analysis.skills.length;
-  const listOf = (s) => analysis.skills.filter((skill) => skill.status === s);
-  const percentOf = (s) => (total ? Math.round((listOf(s).length / total) * 100) : 0);
+  // Skills with one status, gaps sorted High → Low priority.
+  const listOf = (s) => analysis.skills.filter((skill) => skill.status === s)
+    .sort((a, b) => (PRIORITY_ORDER[a.priority] ?? 3) - (PRIORITY_ORDER[b.priority] ?? 3));
+  const share = (s) => (total ? (listOf(s).length / total) * 100 : 0);
+  const date = new Date(analysis.createdAt).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
   return (
-    <>
-      <StepIndicator current={3} />
-      <header className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight">Role Fit &amp; Skill Gap Breakdown</h1>
-        <p className="mt-1 flex flex-wrap items-center gap-1 text-slate-600">
-          <Icon name="briefcase" className="h-4 w-4" /> Target Role: <strong>{analysis.jobTitle}{analysis.company ? ` @ ${analysis.company}` : ''}</strong>
-          <span className="text-slate-400">·</span> Analyzed {total} job skills against {analysis.resume ? analysis.resume.fileName : 'your resume'}
+    <article className="max-w-5xl">
+      <Link to="/history" className={`inline-flex items-center gap-1 rounded text-sm text-zinc-500 hover:text-zinc-900 ${focusRing}`}>
+        <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Report history
+      </Link>
+
+      <header className="mt-6">
+        <p className="text-xs font-medium uppercase tracking-wider text-zinc-500">Match results · {date}</p>
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-zinc-900">{analysis.jobTitle}</h1>
+        <p className="mt-2 text-zinc-600">
+          {analysis.company && <>{analysis.company} · </>}compared with {analysis.resume ? analysis.resume.fileName : 'your resume'}
         </p>
       </header>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-xl">
-            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">● {analysis.tier}</span>
-            <h2 className="mt-3 text-4xl font-bold leading-tight">
-              You match <span className="text-indigo-700 underline decoration-4 underline-offset-4">{analysis.score}%</span> of this role's requirements
-            </h2>
-            <p className="mt-2 text-slate-600">{listOf('matched').length} of {total} skills matched on {new Date(analysis.createdAt).toLocaleDateString()}. {EMAIL_TEXT[analysis.emailStatus]}</p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-3 xl:flex-nowrap">
-            <button onClick={handleDownload} className="flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium hover:bg-slate-50">
-              <Icon name="download" className="h-4 w-4" /> Export Summary
-            </button>
-            {analysis.emailStatus === 'failed' && (
-              <button onClick={handleResend} className="flex items-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm hover:bg-slate-50"><Icon name="mail" className="h-4 w-4" /> Resend email</button>
-            )}
-            <Link to={`/analyses/${id}/recommendations`} className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-indigo-700">
-              View Recommendations &amp; Learning Path <Icon name="arrow" className="h-4 w-4" />
-            </Link>
-          </div>
-        </div>
-        {message && <p className="mt-2 text-sm text-slate-500">{message}</p>}
+      {total === 0 ? (
+        <section className="mt-10 border-t border-zinc-200 pt-10">
+          <h2 className="text-xl font-semibold">No skills were found in this job description</h2>
+          <p className="mt-2 max-w-prose text-zinc-600">The AI could not pick out any required or preferred skills, so there is nothing to compare. Try a longer job description that lists the requirements.</p>
+          <Link to="/job" className={`mt-6 inline-block rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white hover:bg-accent-700 ${focusRing}`}>Try another job</Link>
+        </section>
+      ) : (
+        <>
+          <section className="mt-10 grid grid-cols-1 items-center gap-10 border-y border-zinc-200 py-10 md:grid-cols-[auto_1fr]">
+            <ScoreDonut score={analysis.score} size={184} />
+            <div>
+              <h2 className="text-2xl font-semibold text-zinc-900">{analysis.tier}</h2>
+              <p className="mt-1 text-zinc-600">You match {listOf('matched').length} of the {total} skills this job asks for.</p>
 
-        <div className="mt-8 flex justify-between text-xs">
-          <span className="font-semibold tracking-wide">Skill distribution</span>
-          <span className="font-mono text-slate-500">{percentOf('matched')}% Matched • {percentOf('partial')}% Partial • {percentOf('missing')}% Gap</span>
-        </div>
-        <div className="mt-2 flex h-2.5 gap-0.5 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
-          {COLUMNS.map((col) => <div key={col.status} className={col.bar} style={{ width: `${percentOf(col.status)}%` }}></div>)}
-        </div>
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-          {COLUMNS.map((col) => (
-            <div key={col.status} className="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-              <span className={`flex h-9 w-9 items-center justify-center rounded-full ${col.tile}`}><Icon name={col.icon} className="h-5 w-5" /></span>
-              <div><p className="text-lg font-medium">{listOf(col.status).length} {col.title}</p><p className="text-sm text-slate-500">{col.note}</p></div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {COLUMNS.map((col) => (
-          <section key={col.status} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <header className={`flex items-start justify-between p-4 ${col.head}`}>
-              <div>
-                <h2 className="flex items-center gap-2 text-lg font-medium text-slate-900"><Icon name={col.icon} className="h-5 w-5" /> {col.title} ({listOf(col.status).length})</h2>
-                <p className="text-sm">{col.note}</p>
+              <div className="mt-6 flex h-2 gap-0.5 overflow-hidden rounded-full bg-zinc-100" aria-hidden="true">
+                {[...COLUMNS].reverse().map((col) => <div key={col.status} className={col.dot} style={{ width: `${share(col.status)}%` }}></div>)}
               </div>
-              <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${col.pill}`}>{percentOf(col.status)}%</span>
-            </header>
-            <div className="space-y-3 p-4">
-              {listOf(col.status).map((skill) => <SkillCard key={skill.name} skill={skill} />)}
-              {listOf(col.status).length === 0 && <p className="text-sm text-slate-500">None.</p>}
+              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-zinc-600">
+                {[...COLUMNS].reverse().map((col) => (
+                  <li key={col.status} className="flex items-center gap-2">
+                    <span className={`h-2 w-2 rounded-full ${col.dot}`}></span>{col.title} <span className="font-medium text-zinc-900">{listOf(col.status).length}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3">
+                <Link to={`/analyses/${id}/recommendations`} className={`inline-flex items-center gap-2 rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700 ${focusRing}`}>
+                  View recommendations <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+                <button onClick={handleDownload} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 ${focusRing}`}>
+                  <Download className="h-4 w-4" aria-hidden="true" /> Download PDF
+                </button>
+                {analysis.emailStatus === 'failed' && (
+                  <button onClick={handleResend} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 ${focusRing}`}>
+                    <Mail className="h-4 w-4" aria-hidden="true" /> Resend email
+                  </button>
+                )}
+              </div>
+              <p className="mt-3 text-sm text-zinc-500" aria-live="polite">{message || EMAIL_TEXT[analysis.emailStatus]}</p>
             </div>
           </section>
-        ))}
-      </div>
 
-      <section className="mt-8 flex flex-col gap-4 rounded-2xl bg-indigo-700 p-6 text-white shadow-md md:flex-row md:items-center">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15"><Icon name="sparkles" className="h-6 w-6" /></span>
-        <div className="flex-1">
-          <h2 className="text-lg font-semibold">Ready to close the gap?</h2>
-          <p className="text-indigo-100">We matched a learning resource from our checked catalog to each of your {listOf('partial').length + listOf('missing').length} gaps.</p>
-        </div>
-        <Link to={`/analyses/${id}/recommendations`} className="flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 font-medium text-indigo-700 hover:bg-indigo-50">
-          View Recommendations <Icon name="arrow" className="h-4 w-4" />
-        </Link>
-      </section>
-      <p className="mt-6 text-xs text-slate-500">
-        Score = (required skills × 2 + preferred × 1, with matched = 1, partial = 0.5, missing = 0) ÷ total weight × 100.
-        The AI only classifies each skill; our code calculates the score. AI can misread unusual wording, so check the evidence.
-      </p>
-    </>
+          <div className="mt-12 grid grid-cols-1 gap-x-12 gap-y-10 lg:grid-cols-3">
+            {COLUMNS.map((col) => (
+              <section key={col.status} aria-labelledby={`col-${col.status}`}>
+                <h2 id={`col-${col.status}`} className="flex items-center gap-2 text-lg font-semibold text-zinc-900">
+                  <span className={`h-2 w-2 rounded-full ${col.dot}`}></span>{col.title}
+                  <span className="font-sans text-sm font-normal text-zinc-500">{listOf(col.status).length}</span>
+                </h2>
+                <p className="mt-1 text-sm text-zinc-500">{col.note}</p>
+                <ul className="mt-2 divide-y divide-zinc-100">
+                  {listOf(col.status).map((skill) => <SkillCard key={skill.name} skill={skill} />)}
+                </ul>
+                {listOf(col.status).length === 0 && <p className="py-4 text-sm text-zinc-400">{col.empty}</p>}
+              </section>
+            ))}
+          </div>
+
+          <p className="mt-14 max-w-prose border-t border-zinc-200 pt-6 text-xs leading-relaxed text-zinc-500">
+            How the score works: required skills count twice, preferred skills once; matched = 1, partial = 0.5, missing = 0.
+            The AI only sorts each skill; our code calculates the score. The AI can misread unusual wording, so check the evidence.
+          </p>
+        </>
+      )}
+    </article>
   );
 }
 

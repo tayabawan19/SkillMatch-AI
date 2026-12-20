@@ -1,24 +1,41 @@
 /* Tailwind CSS v4: this one line loads all the utility classes (Lab 5). */
 @import "tailwindcss";
 
-/* Theme: replaces Tailwind's indigo with the muted indigo from our mockups,
-   so every "indigo-*" class in the app uses the project colours (Lab 4 CSS variables). */
+/* Theme (Lab 4 CSS variables). Tailwind turns each variable into classes,
+   e.g. --color-accent-600 gives bg-accent-600 / text-accent-600, --font-display gives font-display. */
 @theme {
-  --color-indigo-50: #eff0fa;
-  --color-indigo-100: #e1e3f6;
-  --color-indigo-200: #c6c9ee;
-  --color-indigo-300: #a3a7e0;
-  --color-indigo-400: #7c80cc;
-  --color-indigo-500: #5e62b8;
-  --color-indigo-600: #4d50a6;
-  --color-indigo-700: #42448f;
-  --color-indigo-800: #363875;
-  --color-indigo-900: #2b2c5c;
+  /* The ONE accent colour: a calm cobalt blue. Green/amber/red are kept for matched/partial/missing only. */
+  --color-accent-50: #f0f4fd;
+  --color-accent-100: #dfe7fa;
+  --color-accent-200: #bfcff4;
+  --color-accent-500: #3d68d8;
+  --color-accent-600: #2754c5;
+  --color-accent-700: #1f43a0;
+
+  /* Older pages still use "indigo-*"; until they are redesigned it points at the same accent. */
+  --color-indigo-50: #f0f4fd;
+  --color-indigo-100: #dfe7fa;
+  --color-indigo-200: #bfcff4;
+  --color-indigo-300: #9fb5ee;
+  --color-indigo-400: #6f8fe2;
+  --color-indigo-500: #3d68d8;
+  --color-indigo-600: #2754c5;
+  --color-indigo-700: #1f43a0;
+  --color-indigo-800: #1c3a85;
+  --color-indigo-900: #182f69;
+
+  /* Font pair: a distinctive heading font and a readable body font (loaded in index.html). */
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 /* Page background and default text colour for the whole app. */
 body {
-  background-color: #f6f7fb;
-  color: #1e2233;
+  background-color: #ffffff;
+  color: #18181b;
+}
+
+/* Headings use the display font everywhere. */
+h1, h2, h3 {
+  font-family: var(--font-display);
 }

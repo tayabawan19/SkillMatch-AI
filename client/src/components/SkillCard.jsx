@@ -1,29 +1,30 @@
-import Icon from './Icon.jsx';
+import { Check, Minus, X } from 'lucide-react';
 
-// Look of each status: green tick = matched, amber bolt = partial, red cross = missing.
-const STYLES = {
-  matched: { box: 'bg-emerald-50', icon: 'check', iconColor: 'text-emerald-700' },
-  partial: { box: 'bg-amber-50/60 border border-amber-100', icon: 'zap', iconColor: 'text-amber-600' },
-  missing: { box: 'bg-white border border-slate-100', icon: 'x', iconColor: 'text-red-600' },
+// The status icon and its colour: green = matched, amber = partial, red = missing.
+const ICONS = {
+  matched: { Icon: Check, color: 'text-green-600' },
+  partial: { Icon: Minus, color: 'text-amber-500' },
+  missing: { Icon: X, color: 'text-red-600' },
 };
-const BADGES = { High: 'bg-red-50 text-red-700', Medium: 'bg-amber-50 text-amber-800', Low: 'bg-slate-100 text-slate-600' };
 
-// Component: one skill result row in the Match Results columns, with evidence and the AI's explanation (Lab 13 props).
+// Component: one skill result as a list row: name, kind/priority, the resume evidence and the AI's note (Lab 13 props).
 function SkillCard({ skill }) {
-  const style = STYLES[skill.status];
+  const { Icon, color } = ICONS[skill.status];
   return (
-    <article className={`flex gap-3 rounded-lg p-3 ${style.box}`}>
-      <Icon name={style.icon} className={`mt-0.5 h-4 w-4 shrink-0 ${style.iconColor}`} />
-      <div className="min-w-0 flex-1">
-        <header className="flex flex-wrap items-start justify-between gap-2">
-          <h4 className="font-medium">{skill.name}</h4>
-          {skill.priority && <span className={`rounded px-1.5 py-0.5 text-xs font-medium ${BADGES[skill.priority]}`}>{skill.priority}</span>}
-        </header>
-        <p className="text-xs uppercase tracking-wide text-slate-400">{skill.kind} skill</p>
-        {skill.evidence && <p className="mt-1 text-sm text-slate-600">“{skill.evidence}”</p>}
-        {skill.explanation && <p className="mt-1 text-sm text-slate-600">{skill.explanation}</p>}
+    <li className="flex gap-3 py-4">
+      <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${color}`} strokeWidth={2.5} aria-hidden="true" />
+      <div className="min-w-0">
+        <p className="font-medium text-zinc-900">{skill.name}</p>
+        <p className="mt-0.5 text-xs text-zinc-500">
+          <span className="capitalize">{skill.kind}</span>
+          {skill.priority && <> · {skill.priority} priority</>}
+        </p>
+        {skill.evidence && (
+          <p className="mt-2 border-l-2 border-zinc-200 pl-3 text-sm text-zinc-700">“{skill.evidence}”</p>
+        )}
+        {skill.explanation && <p className="mt-2 text-sm leading-relaxed text-zinc-600">{skill.explanation}</p>}
       </div>
-    </article>
+    </li>
   );
 }
 
