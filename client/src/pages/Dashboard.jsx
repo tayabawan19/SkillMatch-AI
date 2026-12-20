@@ -4,6 +4,7 @@ import { ArrowRight, Download, ExternalLink } from 'lucide-react';
 import { apiFetch, getUser, downloadReport } from '../api.js';
 import Status from '../components/Status.jsx';
 import ScoreDonut from '../components/ScoreDonut.jsx';
+import { ScoreTrend, GapImpactChart } from '../components/DashboardCharts.jsx';
 
 // Helper: for one kind of skill ('required' or 'preferred'), how many are matched / partial / missing.
 function countByKind(skills, kind) {
@@ -12,7 +13,11 @@ function countByKind(skills, kind) {
   return { total: list.length, matched: count('matched'), partial: count('partial'), missing: count('missing') };
 }
 
-// Page: Dashboard: the latest analysis at a glance, then the next steps (Lab 14 status pattern).
+// Helper: style that fades a block in after "ms" milliseconds (uses animate-rise from index.css).
+const delay = (ms) => ({ animationDelay: `${ms}ms` });
+const sectionTitle = 'text-lg font-semibold text-zinc-900';
+
+// Page: Dashboard: the latest analysis at a glance, charts, then the next steps (Lab 14 status pattern).
 function Dashboard() {
   const user = getUser();
   const firstName = user ? user.name.split(' ')[0] : '';
@@ -20,9 +25,10 @@ function Dashboard() {
   const [error, setError] = useState('');
   const [analysis, setAnalysis] = useState(null);
   const [recs, setRecs] = useState([]);
+  const [history, setHistory] = useState([]); // every past score, oldest first, for the trend chart
   const [attempt, setAttempt] = useState(0); // "Try again" adds 1, which re-runs the effect
 
-  // Load the newest analysis and its recommendations.
+  // Load the newest analysis, its recommendations, and the score history.
   useEffect(() => {
     async function load() {
       setStatus('loading');
@@ -30,9 +36,12 @@ function Dashboard() {
         const latest = await apiFetch('/analyses?limit=1');
         if (latest.data.length > 0) {
           const id = latest.data[0]._id;
-          const [full, recommendations] = await Promise.all([apiFetch(`/analyses/${id}`), apiFetch(`/analyses/${id}/recommendations`)]);
+          const [full, recommendations, stats] = await Promise.all([
+            apiFetch(`/analyses/${id}`), apiFetch(`/analyses/${id}/recommendations`), apiFetch('/analyses/stats'),
+          ]);
           setAnalysis(full.data);
           setRecs(recommendations.data.recommendations);
+          setHistory(stats.data.overTime);
         }
         setStatus('ready');
       } catch (err) {
@@ -47,7 +56,7 @@ function Dashboard() {
 
   if (!analysis) {
     return (
-      <section className="max-w-xl">
+      <section className="max-w-xl animate-rise">
         <h1 className="text-4xl font-semibold tracking-tight text-zinc-900">Welcome, {firstName}</h1>
         <p className="mt-3 text-zinc-600">You have not run an analysis yet. It takes three steps:</p>
         <ol className="mt-4 list-inside list-decimal space-y-1 text-zinc-700">
@@ -64,18 +73,19 @@ function Dashboard() {
 
   const skills = analysis.skills;
   const matched = skills.filter((s) => s.status === 'matched').length;
-  const gapNames = [...new Set(recs.map((rec) => rec.skillName))]; // one entry per gap, highest priority first
+  // One entry per gap (its first, best course), highest priority first: keep a rec if it is the first with that skill name.
+  const gaps = recs.filter((rec, i) => recs.findIndex((r) => r.skillName === rec.skillName) === i);
   const kinds = [{ label: 'Required skills', ...countByKind(skills, 'required') }, { label: 'Preferred skills', ...countByKind(skills, 'preferred') }];
   const stats = [
     { label: 'Skills matched', value: `${matched} / ${skills.length}` },
-    { label: 'Gaps to close', value: gapNames.length },
-    { label: 'Top gap', value: gapNames[0] || 'None' },
+    { label: 'Gaps to close', value: gaps.length },
+    { label: 'Top gap', value: gaps[0] ? gaps[0].skillName : 'None' },
     { label: 'If every gap is closed', value: analysis.potentialScore || 100 },
   ];
 
   return (
     <>
-      <header className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <header className="flex animate-rise flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="text-4xl font-semibold tracking-tight text-zinc-900">Welcome back, {firstName}</h1>
           <p className="mt-2 text-zinc-600">
@@ -89,13 +99,13 @@ function Dashboard() {
         </button>
       </header>
 
-      <section className="mt-10 grid grid-cols-1 items-center gap-10 border-y border-zinc-200 py-10 md:grid-cols-[auto_1fr]">
+      <section className="mt-10 grid animate-rise grid-cols-1 items-center gap-10 border-y border-zinc-200 py-10 md:grid-cols-[auto_1fr]" style={delay(80)}>
         <ScoreDonut score={analysis.score} size={168} />
         <div>
           <h2 className="text-2xl font-semibold text-zinc-900">{analysis.tier}</h2>
           <dl className="mt-6 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label}>
+            {stats.map((stat, i) => (
+              <div key={stat.label} className="animate-rise" style={delay(250 + i * 70)}>
                 <dt className="text-sm text-zinc-500">{stat.label}</dt>
                 <dd className="mt-1 truncate text-xl font-medium text-zinc-900">{stat.value}</dd>
               </div>
@@ -104,14 +114,20 @@ function Dashboard() {
         </div>
       </section>
 
-      <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.4fr]">
+      <div className="mt-12 grid animate-rise grid-cols-1 gap-12 lg:grid-cols-[1.5fr_1fr]" style={delay(200)}>
         <section>
-          <h2 className="text-lg font-semibold text-zinc-900">By skill type</h2>
+          <h2 className={sectionTitle}>Score over time</h2>
+          <p className="mt-1 text-sm text-zinc-500">Your readiness score for each analysis you have run.</p>
+          {history.length > 0 && <div className="mt-4"><ScoreTrend points={history} /></div>}
+          {history.length < 2 && <p className="text-sm text-zinc-500">Run another analysis to start seeing a trend.</p>}
+        </section>
+        <section>
+          <h2 className={sectionTitle}>By skill type</h2>
           <p className="mt-1 text-sm text-zinc-500">Required skills count twice as much as preferred ones.</p>
-          {kinds.filter((k) => k.total > 0).map((k) => (
+          {kinds.filter((k) => k.total > 0).map((k, i) => (
             <div key={k.label} className="mt-6">
               <div className="flex justify-between text-sm"><span className="text-zinc-700">{k.label}</span><span className="text-zinc-500">{k.matched} of {k.total} matched</span></div>
-              <div className="mt-2 flex h-2 gap-0.5 overflow-hidden rounded-full bg-zinc-100" aria-hidden="true">
+              <div className="mt-2 flex h-2.5 origin-left animate-grow gap-0.5 overflow-hidden rounded-full bg-zinc-100" style={delay(400 + i * 120)} aria-hidden="true">
                 <div className="bg-green-600" style={{ width: `${(k.matched / k.total) * 100}%` }}></div>
                 <div className="bg-amber-500" style={{ width: `${(k.partial / k.total) * 100}%` }}></div>
                 <div className="bg-red-600" style={{ width: `${(k.missing / k.total) * 100}%` }}></div>
@@ -119,25 +135,30 @@ function Dashboard() {
             </div>
           ))}
         </section>
+      </div>
 
+      <div className="mt-14 grid animate-rise grid-cols-1 gap-12 lg:grid-cols-2" style={delay(320)}>
+        <section>
+          <h2 className={sectionTitle}>Points to gain</h2>
+          <p className="mt-1 text-sm text-zinc-500">How much your score rises if you close each gap.</p>
+          <div className="mt-5">{gaps.length > 0 ? <GapImpactChart gaps={gaps.slice(0, 8)} /> : <p className="text-sm text-zinc-500">No gaps for this job.</p>}</div>
+          {gaps.length > 8 && <p className="mt-3 text-sm text-zinc-500">+ {gaps.length - 8} more smaller gaps on the recommendations page.</p>}
+        </section>
         <section>
           <div className="flex items-baseline justify-between">
-            <h2 className="text-lg font-semibold text-zinc-900">Next steps</h2>
-            {recs.length > 0 && <Link to={`/analyses/${analysis._id}/recommendations`} className="text-sm font-medium text-accent-600 hover:text-accent-700">All recommendations</Link>}
+            <h2 className={sectionTitle}>Next steps</h2>
+            {gaps.length > 0 && <Link to={`/analyses/${analysis._id}/recommendations`} className="text-sm font-medium text-accent-600 hover:text-accent-700">All recommendations</Link>}
           </div>
-          {recs.length === 0 && <p className="mt-4 text-sm text-zinc-500">No gaps, so there is nothing to study for this job.</p>}
+          {gaps.length === 0 && <p className="mt-4 text-sm text-zinc-500">No gaps, so there is nothing to study for this job.</p>}
           <ul className="mt-2 divide-y divide-zinc-100">
-            {/* First (best) course of each gap only: keep a rec if it is the first one with that skill name. */}
-            {recs.filter((rec, i) => recs.findIndex((r) => r.skillName === rec.skillName) === i).slice(0, 3).map((rec) => (
-              <li key={rec.id} className="flex items-start justify-between gap-4 py-4">
+            {gaps.slice(0, 3).map((rec) => (
+              <li key={rec.id} className="group flex items-start justify-between gap-4 py-4">
                 <div className="min-w-0">
                   <p className="font-medium text-zinc-900">{rec.skillName}</p>
-                  <p className="mt-0.5 text-sm text-zinc-500">
-                    {rec.resource ? `${rec.resource.title} · ${rec.resource.provider} · ${rec.resource.hours} h` : 'No catalog course yet'} · +{rec.impact} points
-                  </p>
+                  <p className="mt-0.5 text-sm text-zinc-500">{rec.resource ? `${rec.resource.title} · ${rec.resource.provider} · ${rec.resource.hours} h` : 'No catalog course yet'}</p>
                 </div>
                 <a href={rec.resource ? rec.resource.url : rec.searchUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open course for ${rec.skillName}`}
-                  className="shrink-0 rounded-md p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900">
+                  className="shrink-0 rounded-md p-1.5 text-zinc-400 transition-all group-hover:translate-x-0.5 group-hover:text-accent-600 hover:bg-zinc-100">
                   <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 </a>
               </li>

@@ -12,6 +12,23 @@
   --color-accent-600: #2754c5;
   --color-accent-700: #1f43a0;
 
+  /* Animations (Lab 4 CSS keyframes). Each gives a class: animate-rise, animate-grow, animate-draw. */
+  --animate-rise: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;   /* fade in and slide up */
+  --animate-grow: grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;   /* a bar grows from the left */
+  --animate-draw: draw 1.2s cubic-bezier(0.4, 0, 0.2, 1) both;     /* a line draws itself */
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
 
   /* Font pair: a distinctive heading font and a readable body font (loaded in index.html). */
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -29,6 +46,14 @@ body {
   outline: 2px solid #2754c5;
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/* People who ask their system for less motion get no animations at all (accessibility). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Headings use the display font everywhere. */
