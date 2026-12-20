@@ -1,7 +1,6 @@
 // Service: gets text out of a resume file and asks the AI to turn it into structured data.
 // unpdf reads text from PDFs and is made for serverless platforms like Vercel.
 // (We first used pdf-parse, but its old bundled PDF engine crashes on current Node versions.)
-const { extractText, getDocumentProxy } = require('unpdf');
 const { askGeminiJson, wrapUntrusted, UNTRUSTED_RULE } = require('./gemini');
 const { normalizeSkill } = require('./skills');
 
@@ -23,6 +22,8 @@ async function getResumeText(file, pastedText) {
       // A real PDF always starts with the bytes "%PDF".
       if (file.buffer.subarray(0, 4).toString() !== '%PDF') throw httpError(400, 'This file is not a valid PDF.');
       try {
+        // unpdf is an ES module, so it is loaded with import() instead of require() (Vercel needs this).
+        const { extractText, getDocumentProxy } = await import('unpdf');
         const pdf = await getDocumentProxy(new Uint8Array(file.buffer));
         const result = await extractText(pdf, { mergePages: true }); // all pages as one string
         text = result.text;
