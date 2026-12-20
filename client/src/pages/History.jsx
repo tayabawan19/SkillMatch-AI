@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { Search, Trash2 } from 'lucide-react';
 import { apiFetch } from '../api.js';
 import Status from '../components/Status.jsx';
 
 const LIMIT = 8;
+const smallButton = 'rounded-md border border-zinc-300 px-3 py-1 text-sm text-zinc-700 transition-colors hover:bg-zinc-50 disabled:opacity-40';
 
-// Page: Report History: score chart, stat tiles, and a searchable, sortable, paged table (Module 8).
+// Page: Report History: stats, score chart, and a searchable, sortable, paged table (Module 8).
 function History() {
   const navigate = useNavigate();
   const [stats, setStats] = useState(null);
@@ -18,7 +20,7 @@ function History() {
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('date');
   const [page, setPage] = useState(1);
-  const [reload, setReload] = useState(0); // changing this number re-runs the effect (after a delete)
+  const [reload, setReload] = useState(0); // changing this number re-runs the effect (after a delete or a retry)
 
   // Load the stats and the current page of the table. Re-runs when search, sort or page change (Lab 14).
   useEffect(() => {
@@ -58,7 +60,7 @@ function History() {
     }
   }
 
-  if (status !== 'ready') return <Status status={status} error={error} />;
+  if (status !== 'ready') return <Status status={status} error={error} onRetry={() => { setStatus('loading'); setReload(reload + 1); }} />;
 
   const pages = Math.max(1, Math.ceil(meta.total / meta.limit));
   const chartData = stats.overTime.map((point) => ({
@@ -66,84 +68,81 @@ function History() {
     score: point.score,
     job: point.jobTitle,
   }));
-  const tiles = [
-    { label: 'Total scans', value: stats.totalScans },
+  const numbers = [
+    { label: 'Analyses', value: stats.totalScans },
     { label: 'Best score', value: stats.bestScore },
     { label: 'Average score', value: stats.averageScore },
   ];
 
   return (
     <>
-      <header className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight">Report History</h1>
-        <p className="text-slate-500">All your past analyses. Click a row to open it.</p>
-      </header>
+      <h1 className="text-4xl font-semibold tracking-tight text-zinc-900">Report history</h1>
+      <p className="mt-2 text-zinc-600">Every analysis you have run. Open one to see its results again.</p>
 
-      <section className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-3">
-        {tiles.map((tile) => (
-          <div key={tile.label} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">{tile.label}</p>
-            <p className="mt-1 text-3xl font-bold">{tile.value}</p>
-          </div>
+      <dl className="mt-10 grid grid-cols-3 gap-8 border-y border-zinc-200 py-8">
+        {numbers.map((n) => (
+          <div key={n.label}><dt className="text-sm text-zinc-500">{n.label}</dt><dd className="mt-1 text-2xl font-medium text-zinc-900">{n.value}</dd></div>
         ))}
-      </section>
+      </dl>
 
-      <section className="mb-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h2 className="mb-3 font-semibold">Score over time</h2>
+      <section className="mt-12">
+        <h2 className="text-lg font-semibold text-zinc-900">Score over time</h2>
         {chartData.length < 2 ? (
-          <p className="text-sm text-slate-500">Run at least two analyses to see your progress chart.</p>
+          <p className="mt-2 text-sm text-zinc-500">Run at least two analyses to see how your score changes.</p>
         ) : (
-          <div className="h-64">
+          <div className="mt-6 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={chartData} margin={{ top: 10, right: 16, left: -16, bottom: 0 }}>
-                <CartesianGrid stroke="#f1f5f9" vertical={false} />
-                <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#64748b' }} tickLine={false} axisLine={{ stroke: '#cbd5e1' }} />
-                <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fontSize: 12, fill: '#64748b' }} tickLine={false} axisLine={false} />
+                <CartesianGrid stroke="#f4f4f5" vertical={false} />
+                <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#71717a' }} tickLine={false} axisLine={{ stroke: '#e4e4e7' }} />
+                <YAxis domain={[0, 100]} ticks={[0, 25, 50, 75, 100]} tick={{ fontSize: 12, fill: '#71717a' }} tickLine={false} axisLine={false} />
                 <Tooltip formatter={(value) => [`${value} / 100`, 'Score']}
                   labelFormatter={(label, payload) => (payload && payload[0] ? `${label} · ${payload[0].payload.job}` : label)} />
-                <Line type="monotone" dataKey="score" stroke="#42448f" strokeWidth={2} dot={{ r: 4 }} activeDot={{ r: 6 }} />
+                <Line type="monotone" dataKey="score" stroke="#2754c5" strokeWidth={2} dot={{ r: 3, fill: '#2754c5' }} activeDot={{ r: 5 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
         )}
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <div className="mb-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <form onSubmit={handleSearch} className="flex gap-2">
-            <input value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder="Search job or company"
-              aria-label="Search" className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm" />
-            <button className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm text-white">Search</button>
-          </form>
-          <label className="text-sm">
-            Sort by{' '}
-            <select value={sort} onChange={(e) => { setSort(e.target.value); setPage(1); }} className="rounded-lg border border-slate-300 px-2 py-1">
+      <section className="mt-12">
+        <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+          <h2 className="text-lg font-semibold text-zinc-900">All analyses</h2>
+          <div className="flex flex-wrap items-center gap-3">
+            <form onSubmit={handleSearch} className="relative">
+              <Search className="pointer-events-none absolute left-2.5 top-2 h-4 w-4 text-zinc-400" aria-hidden="true" />
+              <input value={searchInput} onChange={(e) => setSearchInput(e.target.value)} placeholder="Search job or company" aria-label="Search job or company"
+                className="w-56 rounded-md border border-zinc-300 py-1.5 pl-8 pr-3 text-sm focus:border-accent-500 focus:outline-none" />
+            </form>
+            <select value={sort} onChange={(e) => { setSort(e.target.value); setPage(1); }} aria-label="Sort by"
+              className="rounded-md border border-zinc-300 px-2 py-1.5 text-sm focus:border-accent-500 focus:outline-none">
               <option value="date">Newest first</option>
               <option value="score">Highest score</option>
             </select>
-          </label>
+          </div>
         </div>
 
         {items.length === 0 ? (
-          <p className="text-sm text-slate-500">
-            {search ? 'No analyses match your search.' : <>No analyses yet. <Link to="/resume" className="text-indigo-600 underline">Start one</Link>.</>}
+          <p className="mt-6 text-sm text-zinc-600">
+            {search ? 'No analyses match your search.' : <>No analyses yet. <Link to="/resume" className="font-medium text-accent-600 hover:text-accent-700">Start your first one</Link>.</>}
           </p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b text-slate-500">
-                <tr><th className="py-2">Date</th><th>Job</th><th>Score</th><th>Tier</th><th>Gaps</th><th></th></tr>
+              <thead className="border-b border-zinc-200 text-zinc-500">
+                <tr><th className="py-2 font-normal">Date</th><th className="font-normal">Job</th><th className="font-normal">Score</th><th className="font-normal">Tier</th><th className="font-normal">Gaps</th><th><span className="sr-only">Actions</span></th></tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-zinc-100">
                 {items.map((item) => (
-                  <tr key={item._id} onClick={() => navigate(`/analyses/${item._id}`)} className="cursor-pointer border-b last:border-0 hover:bg-slate-50">
-                    <td className="py-2 whitespace-nowrap">{new Date(item.createdAt).toLocaleDateString()}</td>
-                    <td>{item.jobTitle}{item.company ? <span className="text-slate-500"> · {item.company}</span> : ''}</td>
-                    <td className="font-semibold">{item.score}</td>
-                    <td>{item.tier}</td>
-                    <td>{item.skills.filter((s) => s.status !== 'matched').length}</td>
+                  <tr key={item._id} onClick={() => navigate(`/analyses/${item._id}`)} className="cursor-pointer transition-colors hover:bg-zinc-50">
+                    <td className="whitespace-nowrap py-3 text-zinc-500">{new Date(item.createdAt).toLocaleDateString()}</td>
+                    <td className="text-zinc-900">{item.jobTitle}{item.company && <span className="text-zinc-500"> · {item.company}</span>}</td>
+                    <td className="font-medium text-zinc-900">{item.score}</td>
+                    <td className="text-zinc-600">{item.tier}</td>
+                    <td className="text-zinc-600">{item.skills.filter((s) => s.status !== 'matched').length}</td>
                     <td className="text-right">
-                      <button onClick={(e) => handleDelete(e, item._id)} className="text-red-600 hover:underline">Delete</button>
+                      <button onClick={(e) => handleDelete(e, item._id)} aria-label={`Delete analysis for ${item.jobTitle}`}
+                        className="rounded-md p-1.5 text-zinc-400 transition-colors hover:bg-red-50 hover:text-red-600"><Trash2 className="h-4 w-4" aria-hidden="true" /></button>
                     </td>
                   </tr>
                 ))}
@@ -152,11 +151,11 @@ function History() {
           </div>
         )}
 
-        <footer className="mt-4 flex items-center justify-between text-sm">
-          <span className="text-slate-500">{meta.total} total · page {meta.page} of {pages}</span>
+        <footer className="mt-4 flex items-center justify-between text-sm text-zinc-500">
+          <span>{meta.total} total · page {meta.page} of {pages}</span>
           <div className="flex gap-2">
-            <button disabled={page <= 1} onClick={() => setPage(page - 1)} className="rounded-lg border px-3 py-1 disabled:opacity-40">Previous</button>
-            <button disabled={page >= pages} onClick={() => setPage(page + 1)} className="rounded-lg border px-3 py-1 disabled:opacity-40">Next</button>
+            <button disabled={page <= 1} onClick={() => setPage(page - 1)} className={smallButton}>Previous</button>
+            <button disabled={page >= pages} onClick={() => setPage(page + 1)} className={smallButton}>Next</button>
           </div>
         </footer>
       </section>

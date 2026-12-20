@@ -14,7 +14,6 @@ const COLUMNS = [
 ];
 const PRIORITY_ORDER = { High: 0, Medium: 1, Low: 2 };
 const EMAIL_TEXT = { sent: 'A copy was emailed to you.', failed: 'The email could not be sent.', skipped: 'Email is not set up on this server.', pending: '' };
-const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-600';
 
 // Page: Match Results for one analysis, loaded with useParams + useEffect (Lab 14).
 function Results() {
@@ -74,7 +73,7 @@ function Results() {
 
   return (
     <article className="max-w-5xl">
-      <Link to="/history" className={`inline-flex items-center gap-1 rounded text-sm text-zinc-500 hover:text-zinc-900 ${focusRing}`}>
+      <Link to="/history" className="inline-flex items-center gap-1 rounded text-sm text-zinc-500 hover:text-zinc-900">
         <ArrowLeft className="h-4 w-4" aria-hidden="true" /> Report history
       </Link>
 
@@ -90,7 +89,7 @@ function Results() {
         <section className="mt-10 border-t border-zinc-200 pt-10">
           <h2 className="text-xl font-semibold">No skills were found in this job description</h2>
           <p className="mt-2 max-w-prose text-zinc-600">The AI could not pick out any required or preferred skills, so there is nothing to compare. Try a longer job description that lists the requirements.</p>
-          <Link to="/job" className={`mt-6 inline-block rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white hover:bg-accent-700 ${focusRing}`}>Try another job</Link>
+          <Link to="/job" className="mt-6 inline-block rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white hover:bg-accent-700">Try another job</Link>
         </section>
       ) : (
         <>
@@ -112,14 +111,14 @@ function Results() {
               </ul>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link to={`/analyses/${id}/recommendations`} className={`inline-flex items-center gap-2 rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700 ${focusRing}`}>
+                <Link to={`/analyses/${id}/recommendations`} className="inline-flex items-center gap-2 rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700">
                   View recommendations <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-                <button onClick={handleDownload} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 ${focusRing}`}>
+                <button onClick={handleDownload} className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100">
                   <Download className="h-4 w-4" aria-hidden="true" /> Download PDF
                 </button>
                 {analysis.emailStatus === 'failed' && (
-                  <button onClick={handleResend} className={`inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 ${focusRing}`}>
+                  <button onClick={handleResend} className="inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100">
                     <Mail className="h-4 w-4" aria-hidden="true" /> Resend email
                   </button>
                 )}

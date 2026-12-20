@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { apiFetch, saveLogin } from '../api.js';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const inputClass = 'mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-accent-500 focus:outline-none';
 
 // Page: login form with controlled inputs and client-side checks (Lab 7/13).
 function Login() {
@@ -32,35 +33,32 @@ function Login() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
-      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-600 text-lg font-bold text-white">S</span>
-          <div><h1 className="text-xl font-semibold leading-tight">SkillMatch AI</h1><p className="text-xs tracking-wide text-slate-500">AI Career Readiness</p></div>
-        </div>
-        <p className="mt-1 text-slate-500">Log in to check your job readiness.</p>
+    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6 py-12">
+      <p className="flex items-center gap-2.5">
+        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent-600 font-display text-sm font-bold text-white">S</span>
+        <span className="font-display text-lg font-semibold text-zinc-900">SkillMatch AI</span>
+      </p>
+      <h1 className="mt-10 text-3xl font-semibold tracking-tight text-zinc-900">Log in</h1>
+      <p className="mt-2 text-zinc-600">See how ready you are for the job you want.</p>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
-          <div>
-            <label htmlFor="email" className="block text-sm font-medium">Email</label>
-            <input id="email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none" />
-          </div>
-          <div>
-            <label htmlFor="password" className="block text-sm font-medium">Password</label>
-            <input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none" />
-          </div>
-          {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
-          <button type="submit" disabled={busy}
-            className="w-full rounded-lg bg-indigo-600 py-2.5 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60">
-            {busy ? 'Logging in...' : 'Log in'}
-          </button>
-        </form>
-        <p className="mt-6 text-center text-sm text-slate-500">
-          No account? <Link to="/register" className="font-medium text-indigo-600 hover:underline">Register</Link>
-        </p>
-      </section>
+      <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
+        <div>
+          <label htmlFor="email" className="text-sm font-medium text-zinc-900">Email</label>
+          <input id="email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={inputClass} />
+        </div>
+        <div>
+          <label htmlFor="password" className="text-sm font-medium text-zinc-900">Password</label>
+          <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} className={inputClass} />
+        </div>
+        {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+        <button type="submit" disabled={busy}
+          className="w-full rounded-md bg-accent-600 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700 disabled:opacity-50">
+          {busy ? 'Logging in...' : 'Log in'}
+        </button>
+      </form>
+      <p className="mt-8 text-sm text-zinc-600">
+        No account yet? <Link to="/register" className="font-medium text-accent-600 hover:text-accent-700">Create one</Link>
+      </p>
     </main>
   );
 }

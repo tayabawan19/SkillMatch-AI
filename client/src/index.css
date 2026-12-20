@@ -12,17 +12,6 @@
   --color-accent-600: #2754c5;
   --color-accent-700: #1f43a0;
 
-  /* Older pages still use "indigo-*"; until they are redesigned it points at the same accent. */
-  --color-indigo-50: #f0f4fd;
-  --color-indigo-100: #dfe7fa;
-  --color-indigo-200: #bfcff4;
-  --color-indigo-300: #9fb5ee;
-  --color-indigo-400: #6f8fe2;
-  --color-indigo-500: #3d68d8;
-  --color-indigo-600: #2754c5;
-  --color-indigo-700: #1f43a0;
-  --color-indigo-800: #1c3a85;
-  --color-indigo-900: #182f69;
 
   /* Font pair: a distinctive heading font and a readable body font (loaded in index.html). */
   --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
@@ -33,6 +22,13 @@
 body {
   background-color: #ffffff;
   color: #18181b;
+}
+
+/* Keyboard focus: one visible accent outline for every link, button and field (accessibility). */
+:focus-visible {
+  outline: 2px solid #2754c5;
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 /* Headings use the display font everywhere. */

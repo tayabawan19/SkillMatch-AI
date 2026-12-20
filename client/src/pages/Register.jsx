@@ -55,30 +55,32 @@ function Register() {
   ];
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-4">
-      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-bold text-indigo-700">Create your account</h1>
-        <p className="mt-1 text-slate-500">Find out how ready you are for your target job.</p>
+    <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6 py-12">
+      <p className="flex items-center gap-2.5">
+        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent-600 font-display text-sm font-bold text-white">S</span>
+        <span className="font-display text-lg font-semibold text-zinc-900">SkillMatch AI</span>
+      </p>
+      <h1 className="mt-10 text-3xl font-semibold tracking-tight text-zinc-900">Create your account</h1>
+      <p className="mt-2 text-zinc-600">Find out how ready you are for your target job.</p>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
-          {fields.map((field) => (
-            <div key={field.name}>
-              <label htmlFor={field.name} className="block text-sm font-medium">{field.label}</label>
-              <input id={field.name} name={field.name} type={field.type} value={form[field.name]} onChange={handleChange}
-                required={field.name !== 'university'}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none" />
-            </div>
-          ))}
-          {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700" role="alert">{error}</p>}
-          <button type="submit" disabled={busy}
-            className="w-full rounded-lg bg-indigo-600 py-2.5 font-semibold text-white hover:bg-indigo-700 disabled:opacity-60">
-            {busy ? 'Creating account...' : 'Register'}
-          </button>
-        </form>
-        <p className="mt-6 text-center text-sm text-slate-500">
-          Already registered? <Link to="/login" className="font-medium text-indigo-600 hover:underline">Log in</Link>
-        </p>
-      </section>
+      <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
+        {fields.map((field) => (
+          <div key={field.name}>
+            <label htmlFor={field.name} className="text-sm font-medium text-zinc-900">{field.label}</label>
+            <input id={field.name} name={field.name} type={field.type} value={form[field.name]} onChange={handleChange}
+              required={field.name !== 'university'}
+              className="mt-1.5 w-full rounded-md border border-zinc-300 px-3 py-2 text-sm focus:border-accent-500 focus:outline-none" />
+          </div>
+        ))}
+        {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
+        <button type="submit" disabled={busy}
+          className="w-full rounded-md bg-accent-600 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700 disabled:opacity-50">
+          {busy ? 'Creating account...' : 'Create account'}
+        </button>
+      </form>
+      <p className="mt-8 text-sm text-zinc-600">
+        Already registered? <Link to="/login" className="font-medium text-accent-600 hover:text-accent-700">Log in</Link>
+      </p>
     </main>
   );
 }

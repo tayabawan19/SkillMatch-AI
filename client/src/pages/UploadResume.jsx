@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { ArrowRight, FileText, FileUp, RotateCcw } from 'lucide-react';
 import { apiFetch } from '../api.js';
 import StepIndicator from '../components/StepIndicator.jsx';
 import ResumeEditor from '../components/ResumeEditor.jsx';
 import Status from '../components/Status.jsx';
-import Icon from '../components/Icon.jsx';
 
 const MAX_SIZE = 4 * 1024 * 1024; // 4 MB, same limit as the server
+const primary = 'inline-flex items-center gap-2 rounded-md bg-accent-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-700 disabled:opacity-50';
 
 // Page: upload a resume (PDF/.txt) or paste text, then check and confirm what the AI read (Module 1/2).
 function UploadResume() {
@@ -79,83 +80,67 @@ function UploadResume() {
   }
 
   return (
-    <>
+    <div className="max-w-3xl">
       <StepIndicator current={1} />
-      <header className="mb-8 text-center">
-        <span className="rounded-md bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-700">AI resume parser</span>
-        <h1 className="mt-3 text-4xl font-bold tracking-tight">Upload Your Resume</h1>
-        <p className="mx-auto mt-2 max-w-xl text-slate-600">
-          SkillMatch AI will read your skills, experience and education so it can compare them with the job you want.
-        </p>
-      </header>
+      <h1 className="text-4xl font-semibold tracking-tight text-zinc-900">{resume ? 'Check your resume' : 'Upload your resume'}</h1>
+      <p className="mt-2 max-w-prose text-zinc-600">
+        {resume
+          ? 'This is what the AI read. Remove anything wrong and add anything missing. Only what you confirm is compared with the job.'
+          : 'We read your skills, experience and education so we can compare them with the job you want. Text-based PDF or .txt, up to 4 MB.'}
+      </p>
 
       {!resume && (
-        <form onSubmit={handleUpload} className="mx-auto max-w-3xl space-y-4">
+        <form onSubmit={handleUpload} className="mt-8">
           {mode === 'file' ? (
             <label onDragOver={(e) => e.preventDefault()} onDrop={handleDrop}
-              className="block cursor-pointer rounded-2xl border-2 border-dashed border-indigo-300 bg-white p-10 text-center hover:border-indigo-500">
-              <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-slate-100 text-indigo-700"><Icon name="upload" className="h-7 w-7" /></span>
-              <span className="mt-4 block text-lg font-medium">
-                {file ? file.name : <>Drag &amp; drop your resume PDF here, or <span className="text-indigo-700 underline">browse files</span></>}
+              className="flex cursor-pointer items-center gap-4 rounded-lg border border-dashed border-zinc-300 p-6 transition-colors hover:border-accent-500 hover:bg-accent-50/40">
+              <FileUp className="h-6 w-6 shrink-0 text-zinc-400" aria-hidden="true" />
+              <span>
+                <span className="block font-medium text-zinc-900">{file ? file.name : 'Drop your resume here, or click to browse'}</span>
+                <span className="block text-sm text-zinc-500">{file ? `${(file.size / 1024).toFixed(0)} KB, ready to upload` : 'PDF or TXT, up to 4 MB. Scanned images are not supported.'}</span>
               </span>
-              <span className="mt-1 block text-sm text-slate-500">{file ? `${(file.size / 1024).toFixed(0)} KB` : 'Supports text-based PDF or TXT up to 4 MB'}</span>
               <input type="file" accept=".pdf,.txt,application/pdf,text/plain" onChange={(e) => chooseFile(e.target.files[0])} className="sr-only" />
             </label>
           ) : (
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <textarea rows="10" value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength="15000"
+            <div>
+              <label htmlFor="pasted" className="text-sm font-medium text-zinc-900">Resume text</label>
+              <textarea id="pasted" rows="12" value={pasted} onChange={(e) => setPasted(e.target.value)} maxLength="15000"
                 placeholder="Paste the full text of your resume here"
-                className="w-full rounded-lg bg-slate-50 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-200" />
-              <p className="text-right text-xs text-slate-500">{pasted.length} / 15000</p>
+                className="mt-1.5 w-full rounded-md border border-zinc-300 p-3 text-sm focus:border-accent-500 focus:outline-none" />
+              <p className="text-right text-xs text-zinc-500">{pasted.length} / 15000</p>
             </div>
           )}
-          <button type="button" onClick={() => setMode(mode === 'file' ? 'paste' : 'file')} className="text-sm text-indigo-700 hover:underline">
-            {mode === 'file' ? 'No PDF? Paste your resume text instead' : 'Upload a file instead'}
+          <button type="button" onClick={() => setMode(mode === 'file' ? 'paste' : 'file')} className="mt-3 text-sm text-zinc-600 underline decoration-zinc-300 underline-offset-4 hover:text-zinc-900">
+            {mode === 'file' ? 'Paste the text instead' : 'Upload a file instead'}
           </button>
-          {error && status !== 'error' && <p className="text-sm text-red-600" role="alert">{error}</p>}
-          <Status status={status} error={error} loadingText="Reading your resume with AI (this can take 10-20 seconds)..." />
-          <div className="text-right">
-            <button disabled={status === 'loading'}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60">
-              Upload &amp; Parse <Icon name="arrow" className="h-4 w-4" />
-            </button>
+          {error && status !== 'error' && <p className="mt-4 text-sm text-red-600" role="alert">{error}</p>}
+          <Status status={status} error={error} loadingText="Reading your resume with AI. This takes 10 to 20 seconds." />
+          <div className="mt-8">
+            <button disabled={status === 'loading'} className={primary}>Upload and read <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
           </div>
         </form>
       )}
 
       {resume && (
-        <div className="mx-auto max-w-4xl space-y-6">
-          <section className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 text-slate-600"><Icon name="file" /></span>
-            <div className="flex-1">
-              <p className="font-medium">{resume.fileName}</p>
-              <p className="flex items-center gap-1 text-sm text-emerald-700"><span className="h-2 w-2 rounded-full bg-emerald-600"></span> Successfully parsed</p>
-            </div>
-            <button onClick={startOver} className="flex items-center gap-1 text-sm text-slate-600 hover:text-indigo-700"><Icon name="refresh" className="h-4 w-4" /> Re-upload</button>
-          </section>
-
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <header className="mb-6 flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700"><Icon name="sparkles" /></span>
-              <div>
-                <h2 className="text-lg font-medium">Parsed Resume Preview</h2>
-                <p className="text-sm text-slate-500">Check what SkillMatch AI found. Remove anything wrong and add anything missing.</p>
-              </div>
-            </header>
-            <ResumeEditor parsed={resume.parsed} onChange={(parsed) => setResume({ ...resume, parsed })} />
-          </section>
-
-          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-          <footer className="flex flex-wrap items-center justify-between gap-3">
-            <button onClick={startOver} className="flex items-center gap-2 text-sm text-slate-600 hover:text-red-600"><Icon name="refresh" className="h-4 w-4" /> Discard &amp; Start Over</button>
-            <button onClick={handleConfirm} disabled={saving}
-              className="flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white shadow-sm hover:bg-indigo-700 disabled:opacity-60">
-              {saving ? 'Saving...' : 'Confirm & Continue to Job Description'} <Icon name="arrow" className="h-4 w-4" />
+        <>
+          <p className="mt-8 flex items-center gap-3 border-b border-zinc-200 pb-6 text-sm">
+            <FileText className="h-5 w-5 text-zinc-400" aria-hidden="true" />
+            <span className="font-medium text-zinc-900">{resume.fileName}</span>
+            <span className="text-green-700">Read successfully</span>
+            <button onClick={startOver} className="ml-auto inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900">
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" /> Upload another
+            </button>
+          </p>
+          <div className="mt-8"><ResumeEditor parsed={resume.parsed} onChange={(parsed) => setResume({ ...resume, parsed })} /></div>
+          {error && <p className="mt-6 text-sm text-red-600" role="alert">{error}</p>}
+          <footer className="mt-10 border-t border-zinc-200 pt-6">
+            <button onClick={handleConfirm} disabled={saving} className={primary}>
+              {saving ? 'Saving...' : 'Confirm and continue'} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </footer>
-        </div>
+        </>
       )}
-    </>
+    </div>
   );
 }
 

@@ -1,40 +1,26 @@
 import { Link, useLocation } from 'react-router-dom';
-import { getUser } from '../api.js';
-import { initials } from './Sidebar.jsx';
-import Icon from './Icon.jsx';
+import { Plus } from 'lucide-react';
 
-// Helper: the page name shown in the breadcrumb, worked out from the URL path.
+// Helper: the page name shown on the left of the top bar, worked out from the URL path.
 function pageName(path) {
-  if (path.startsWith('/resume')) return 'Upload Resume';
-  if (path.startsWith('/job')) return 'Job Description';
+  if (path.startsWith('/resume')) return 'Resume';
+  if (path.startsWith('/job')) return 'Target job';
   if (path.includes('recommendations')) return 'Recommendations';
-  if (path.startsWith('/analyses')) return 'Match Results';
-  if (path.startsWith('/history')) return 'Report History';
+  if (path.startsWith('/analyses')) return 'Match results';
+  if (path.startsWith('/history')) return 'Report history';
   return 'Dashboard';
 }
 
-// Component: the bar across the top of every logged-in page: breadcrumb, "Run New Analysis" button, avatar.
+// Component: the thin bar across the top of every logged-in page: page name and "New analysis" button.
 function TopBar() {
-  const location = useLocation(); // the current URL, so the breadcrumb updates on every page
-  const user = getUser();
+  const location = useLocation(); // the current URL, so the page name updates on every page
 
   return (
-    <header className="flex items-center justify-between gap-4 border-b border-slate-200 bg-white px-4 py-3 md:px-8">
-      <p className="flex items-center gap-2 text-sm text-slate-500">
-        <Icon name="school" className="h-4 w-4" />
-        Career Diagnostic
-        <span className="text-slate-300">/</span>
-        <span className="font-medium text-slate-800">{pageName(location.pathname)}</span>
-      </p>
-      <div className="flex items-center gap-4">
-        <Link to="/job" className="flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-indigo-700">
-          <Icon name="plus" className="h-4 w-4" />
-          <span className="hidden sm:inline">Run New Analysis</span>
-        </Link>
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-indigo-100 text-sm font-semibold text-indigo-700" title={user ? user.name : ''}>
-          {initials(user && user.name)}
-        </span>
-      </div>
+    <header className="flex items-center justify-between gap-4 border-b border-zinc-200 px-4 py-3 md:px-10">
+      <p className="text-sm text-zinc-500">{pageName(location.pathname)}</p>
+      <Link to="/job" className="inline-flex items-center gap-1.5 rounded-md bg-accent-600 px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-accent-700">
+        <Plus className="h-4 w-4" aria-hidden="true" /> New analysis
+      </Link>
     </header>
   );
 }
